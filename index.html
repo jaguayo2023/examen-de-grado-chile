@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen de grado Chile</title>
+<meta name="claude:search" content="Sitio de preparación para el examen de grado de Derecho en Chile, con cédulas de Derecho Procesal, Civil y Constitucional. El estudiante elige materias y niveles, responde por escrito o dictando, pide pistas y recibe un porcentaje de cercanía con la respuesta modelo, los conceptos que le faltaron y el artículo citado; puede pedir una evaluación detallada a Claude y guardar su progreso si quiere. Parecido a fichas de estudio o a un simulador de examen oral, con fondo marfil, texto azul tinta, detalles dorados, un sello con una balanza y titulares serif clásicos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="brand" href="#inicio"><svg viewBox="30 40 180 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
+<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
+<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
+<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
+<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg><span>Grado Chile</span></a>
+<nav class="menu" aria-label="Secciones">
+<a href="#inicio" data-v="inicio">Inicio</a>
+<a href="#ajustes" data-v="ajustes">Ajustar</a>
+<a href="#practica" data-v="practica">Practicar</a>
+<a href="#progreso" data-v="progreso">Mi progreso</a>
+</nav>
+</header>
+
+<main>
+<!-- PORTADA -->
+<section id="v-inicio">
+<div class="wrap hero">
+<div>
+<small>Preparación examen de grado · Chile</small>
+<h1>Llega listo a la <em>comisión</em></h1>
+<p>Cédulas de Derecho Procesal, Civil y Constitucional para practicar como en el examen oral. Respondes, y ves al instante qué tan cerca estuviste, qué te faltó y qué artículo citar.</p>
+<div class="cta"><button type="button" class="btn" id="start">Iniciar</button><button type="button" class="ghost" id="tune">Ajustar qué me preguntan</button></div>
+<div class="stats" id="hstats"></div>
+</div>
+<div class="art"><svg class="seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><path id="sealtxt" d="M120 120m-99 0a99 99 0 1 1 198 0a99 99 0 1 1-198 0"/></defs>
+<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="88" stroke-width=".9"/><circle cx="120" cy="120" r="84" stroke-width=".5" stroke-dasharray="1 3.2"/></g>
+<text><textPath href="#sealtxt" startOffset="0">PREPARACIÓN · EXAMEN DE GRADO · DERECHO · CHILE · IUSTITIA ·</textPath></text><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
+<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
+<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
+<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
+<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg><svg class="seal med" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="104" stroke-width=".6" stroke-dasharray="1 3.2"/></g>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
+<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
+<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
+<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
+<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg><div class="demo" id="demo" aria-label="Pregunta de muestra"></div></div>
+</div>
+
+<div class="band"><div class="wrap">
+<h2>Cómo funciona</h2>
+<div class="steps">
+<div><h3>Elige</h3><p>Materias, temas y nivel: básico, medio o difícil.</p></div>
+<div><h3>Responde</h3><p>Escribe o dicta, como ante la comisión. Si te trabas, pide una pista.</p></div>
+<div><h3>Corrige</h3><p>Mira tu porcentaje, lo que te faltó y la idea clave en una frase, con su artículo.</p></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Qué incluye</h2>
+<div class="inc" id="inc"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Antes de tu examen</h2>
+<div class="faq">
+<details><summary>¿Cómo es el examen de grado en Chile?</summary>
+<p>En la mayoría de las facultades es oral, ante una comisión de profesores que interroga a partir de un cedulario. Civil y Procesal están casi siempre; varias facultades suman Constitucional. Cada interrogación dura entre 15 y 30 minutos y se califica de 1,0 a 7,0. Algunas evalúan además con un caso práctico.</p>
+<p class="fine">Las reglas cambian entre facultades: revisa el reglamento y el cedulario de la tuya. Aquí los temas van ordenados por materia, no por el cedulario de una universidad.</p></details>
+<details><summary>¿Por qué estudiar así?</summary>
+<ul>
+<li><b>Recordar antes de mirar.</b> Intentar responder fija más que releer el apunte.</li>
+<li><b>Repasar con espacio.</b> Lo que no sabías vuelve antes en la ronda mixta.</li>
+<li><b>Mezclar temas.</b> Como la comisión, que salta de un tema a otro.</li>
+<li><b>Corregir al tiro.</b> Ves enseguida qué concepto o norma te faltó.</li>
+<li><b>Decirlo en voz alta.</b> El examen es oral: practica armando la respuesta hablada.</li>
+</ul></details>
+<details><summary>¿Qué espera oír la comisión?</summary>
+<p>Un orden simple: concepto, requisitos o elementos, efectos y la norma que lo regula. Cada respuesta modelo de este sitio sigue ese orden y trae su artículo.</p></details>
+</div>
+</div></div>
+</section>
+
+<!-- AJUSTES -->
+<section id="v-ajustes" class="wrap page" hidden>
+<h1>Ajusta tu práctica</h1>
+<p class="lead">Elige qué quieres que te pregunten. Puedes cambiarlo cuando quieras.</p>
+<div class="set"><h2>Materias y temas</h2><div class="mats" id="mats"></div></div>
+<div class="set"><h2>Niveles</h2><div class="row" id="lvls"></div></div>
+<div class="set"><h2>Modo</h2>
+<div class="modes">
+<label class="mode"><input type="radio" name="mode" id="mode-ced" value="ced"><div><b>Por cédula</b><span>Como ante la comisión: una pregunta base y repreguntas que van subiendo de nivel dentro del mismo tema.</span></div></label>
+<label class="mode"><input type="radio" name="mode" id="mode-ronda" value="ronda"><div><b>Ronda mixta</b><span>Preguntas sueltas de distintos temas, mezcladas, priorizando las que no sabías. <span class="row" style="margin-top:8px"><label for="rn">Cantidad</label> <select id="rn"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="0">Todas</option></select></span></span></div></label>
+</div></div>
+<div class="set"><h2>Tu progreso</h2>
+<label class="sw"><input type="checkbox" id="savep"><span><b>Guardar mi progreso en este navegador</b><br><span class="fine">Queda solo en este navegador y no se envía a nadie. Si no lo activas, todo se borra al cerrar la página. Puedes borrarlo cuando quieras.</span></span></label>
+<div id="saveconf"></div>
+</div>
+<div class="go"><p id="selsum"></p><button type="button" class="btn" id="begin">Comenzar</button></div>
+</section>
+
+<!-- PRÁCTICA -->
+<section id="v-practica" class="wrap page" hidden>
+<div id="pr"></div>
+</section>
+
+<!-- PROGRESO -->
+<section id="v-progreso" class="wrap page" hidden>
+<h1>Mi progreso</h1>
+<div id="pg"></div>
+</section>
+</main>
+
+<footer class="wrap">
+<svg class="seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><path id="sealtxt2" d="M120 120m-99 0a99 99 0 1 1 198 0a99 99 0 1 1-198 0"/></defs>
+<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="88" stroke-width=".9"/><circle cx="120" cy="120" r="84" stroke-width=".5" stroke-dasharray="1 3.2"/></g>
+<text><textPath href="#sealtxt2" startOffset="0">PREPARACIÓN · EXAMEN DE GRADO · DERECHO · CHILE · IUSTITIA ·</textPath></text><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
+<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
+<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
+<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
+<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg>
+<p><b>Hecho por José Aguayo.</b></p>
+<p>Fuentes: Código Civil, Código de Procedimiento Civil, Código Orgánico de Tribunales y Constitución Política de la República, contrastados con su texto vigente en <a href="https://www.bcn.cl/leychile">bcn.cl</a> (la Constitución, en su versión del 16 de abril de 2026), además de apuntes de cátedra y manuales de estudio.</p>
+<p>Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license">CC BY-NC 4.0</a>: puedes compartirlo y adaptarlo citando al autor, sin fines comerciales.</p>
+<p>Es material de estudio: no reemplaza la bibliografía ni el cedulario de tu facultad. Ante cualquier duda, verifica el texto vigente de la norma en bcn.cl.</p>
+</footer>
+
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
