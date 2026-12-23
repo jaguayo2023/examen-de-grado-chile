@@ -1,7 +1,7 @@
 /* Grado Chile · CC BY-NC 4.0. Cambiar la versión al publicar recursos nuevos. */
 const scope = self.registration.scope;
 const prefix = 'grado-chile:' + scope + ':';
-const cacheName = prefix + 'v8.2.1';
+const cacheName = prefix + 'v8.2.2';
 const assets = [
   'index.html', 'css/estilos.css', 'css/flashcards.css', 'css/movimiento.css', 'css/tapas.css',
   'js/datos.js', 'js/app.js', 'js/movimiento.js', 'js/repaso.js', 'js/flashcards.js', 'js/sesion.js', 'js/mejoras.js', 'js/tapas.js', 'js/apoyo.js', 'js/bloques.js',
