@@ -1,0 +1,7 @@
+(()=>{const $=i=>document.getElementById(i);const M=window.MATERIAS,A=window.AREAS,C=window.CEDULAS;
+const mat=c=>A.find(a=>a.id===c.area).m;
+$('puertas').innerHTML=M.map(m=>{const cs=C.filter(c=>mat(c)===m.id);return '<button type="button" class="puerta" data-m="'+m.id+'"><b>'+m.name+'</b><span>'+cs.length+' cédulas, '+cs.reduce((n,c)=>n+c.qs.length,0)+' preguntas</span></button>'}).join('');
+$('puertas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash='ajustes';setTimeout(()=>{document.querySelector('[data-atajo="'+b.dataset.m+'"]').click();$('begin').click()},120)});
+const pinta=()=>{const box=document.querySelector('#pr .ced');if(!box)return;if(box.querySelector('#newround2')&&!box.querySelector('.escena'))box.querySelector('header').after($('escena-fin').content.cloneNode(true));const q=box.querySelector('.q[data-q]');if(!q)return;const c=C.find(c=>c.id===q.dataset.q.replace(/-\d+$/,''));if(box.dataset.m!==mat(c))box.dataset.m=mat(c);
+if(box.id&&!box.querySelector('.pasos')){const n=box.querySelectorAll('.q[data-q]').length,t=+box.querySelector('.area').textContent.match(/(\d+) preguntas/)[1];const p=document.createElement('div');p.className='pasos';p.setAttribute('role','img');p.setAttribute('aria-label','Pregunta '+n+' de '+t);p.innerHTML=Array.from({length:t},(_,i)=>'<i class="'+(i<n?'ya':'')+'"></i>').join('');box.querySelector('header').append(p)}};
+new MutationObserver(pinta).observe($('pr'),{childList:true,subtree:true});pinta()})();

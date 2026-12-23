@@ -2,73 +2,124 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Examen de grado Chile</title>
-<meta name="claude:search" content="Sitio de preparación para el examen de grado de Derecho en Chile, con cédulas de Derecho Procesal, Civil y Constitucional. El estudiante elige materias y niveles, responde por escrito o dictando, pide pistas y recibe un porcentaje de cercanía con la respuesta modelo, los conceptos que le faltaron y el artículo citado; puede pedir una evaluación detallada a Claude y guardar su progreso si quiere. Parecido a fichas de estudio o a un simulador de examen oral, con fondo marfil, texto azul tinta, detalles dorados, un sello con una balanza y titulares serif clásicos.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// Tema y ruta antes del primer pintado, para que no parpadeen.
+(function(d){var t;try{t=localStorage.getItem('grado-chile-tema')}catch(e){}
+d.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+if(/^#(ajustes|practica|progreso|flashcards)$/.test(location.hash))d.classList.add('otra-ruta')})(document.documentElement);
+// El guardado viene activado, salvo que el estudiante lo haya apagado antes.
+try{if(!localStorage.getItem('grado-chile-v1')&&!localStorage.getItem('grado-chile-sin-guardar'))localStorage.setItem('grado-chile-v1','{"on":true,"g":{},"s":{},"b":{},"t":{}}')}catch(e){}
+</script>
+<title>Grado Chile · Prepara tu examen de grado de Derecho</title>
+<meta name="description" content="Prepara gratis tu examen de grado de Derecho en Chile: 206 preguntas de Civil, Procesal y Constitucional con pistas, respuestas modelo y flashcards.">
+<meta name="author" content="José Aguayo">
+<link rel="canonical" href="https://grado-chile.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Grado Chile">
+<meta property="og:title" content="Grado Chile · Sabes más de lo que recuerdas">
+<meta property="og:description" content="Prepara gratis tu examen de grado de Derecho: cédulas con repreguntas, respuestas modelo con sus normas y flashcards con repaso espaciado.">
+<meta property="og:url" content="https://grado-chile.vercel.app/">
+<meta property="og:image" content="https://grado-chile.vercel.app/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grabado de la Justicia junto al titular «Sabes más de lo que recuerdas»">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebSite","LearningResource"],"name":"Grado Chile","url":"https://grado-chile.vercel.app/","inLanguage":"es-CL","description":"Sitio gratuito para preparar el examen de grado de Derecho en Chile, con cédulas de Derecho Procesal, Civil y Constitucional.","learningResourceType":"Cuestionario y flashcards","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-nc/4.0/","author":{"@type":"Person","name":"José Aguayo"},"about":["Derecho Civil","Derecho Procesal","Derecho Constitucional"]}</script>
+<meta name="claude:search" content="Sitio de preparación para el examen de grado de Derecho en Chile, con cédulas de Derecho Procesal, Civil y Constitucional. El estudiante elige materias y niveles, responde por escrito o dictando, pide pistas y recibe un porcentaje de cercanía con la respuesta modelo, los conceptos que le faltaron y el artículo citado; puede pedir una evaluación detallada a Claude y guardar su progreso si quiere. Parecido a fichas de estudio o a un simulador de examen oral, con fondo marfil, texto azul tinta, detalles dorados, una ilustración de la Justicia, un sello con el monograma GC y titulares serif clásicos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="gc/app/icono-gc-180.png">
+<link rel="preload" href="fonts/old-standard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101c2c">
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/flashcards.css">
+<link rel="stylesheet" href="css/movimiento.css">
+<link rel="stylesheet" href="css/tapas.css">
+<script src="js/datos.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/movimiento.js" defer></script>
+<script src="js/repaso.js" defer></script>
+<script src="js/flashcards.js" defer></script>
+<script src="js/sesion.js" defer></script>
+<script src="js/mejoras.js" defer></script>
+<script src="js/tapas.js" defer></script>
+<script src="js/apoyo.js" defer></script>
+<script src="js/bloques.js" defer></script>
 </head>
 <body>
-<header class="wrap top">
-<a class="brand" href="#inicio"><svg viewBox="30 40 180 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
-<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
-<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
-<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
-<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg><span>Grado Chile</span></a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+<div class="wrap top">
+<a class="brand" href="#inicio"><svg viewBox="8 8 496 496" fill="currentColor" aria-hidden="true" focusable="false"><path d="M311 30 316 125H279C262 80 238 59 206 59C151 59 115 111 115 180C115 242 139 285 177 294Q187 259 210 235V210Q210 201 183 199V161H337V183C285 195 276 211 276 231V273C234 305 206 329 157 329C74 329 17 264 17 184C17 91 98 20 200 20C249 20 270 34 284 34Q291 34 295 30Z"/><path d="M308 276V236Q308 219 319 212C335 201 356 194 384 194C415 194 440 204 450 204Q457 204 461 198H477L484 290H443C427 251 408 234 379 234Q340 234 308 276Z"/><path d="M177 360C225 355 259 329 295 301Q291 322 291 343C291 411 321 451 367 451C406 451 436 420 456 371L495 377L475 462C425 480 395 492 339 492C252 492 183 437 177 360Z"/></svg><span>Grado Chile</span></a>
 <nav class="menu" aria-label="Secciones">
-<a href="#inicio" data-v="inicio">Inicio</a>
-<a href="#ajustes" data-v="ajustes">Ajustar</a>
-<a href="#practica" data-v="practica">Practicar</a>
-<a href="#progreso" data-v="progreso">Mi progreso</a>
+  <a href="#inicio" data-v="inicio"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg>Inicio</a>
+  <a href="#ajustes" data-v="ajustes"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Ajustar</a>
+  <a href="#practica" data-v="practica"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg><span>Practicar<span class="badge" data-pend hidden></span></span></a>
+  <a href="#progreso" data-v="progreso"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M4 20v-6m7 6V9m7 11V4"/></svg>Mi progreso</a>
 </nav>
+<div class="utiles">
+<button type="button" id="reloj" aria-haspopup="dialog" aria-label="Temporizador de estudio"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M12 9v4l2.5 2M9 2h6M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/></svg><span id="reloj-t">Temporizador</span></button>
+<button type="button" id="theme" aria-label="Modo oscuro" aria-pressed="false"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg></button>
+</div>
+</div>
 </header>
 
-<main>
+
+<main id="contenido" tabindex="-1">
 <!-- PORTADA -->
 <section id="v-inicio">
-<div class="wrap hero">
-<div>
-<small>Preparación examen de grado · Chile</small>
-<h1>Llega listo a la <em>comisión</em></h1>
-<p>Cédulas de Derecho Procesal, Civil y Constitucional para practicar como en el examen oral. Respondes, y ves al instante qué tan cerca estuviste, qué te faltó y qué artículo citar.</p>
-<div class="cta"><button type="button" class="btn" id="start">Iniciar</button><button type="button" class="ghost" id="tune">Ajustar qué me preguntan</button></div>
-<div class="stats" id="hstats"></div>
-</div>
-<div class="art"><svg class="seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><path id="sealtxt" d="M120 120m-99 0a99 99 0 1 1 198 0a99 99 0 1 1-198 0"/></defs>
-<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="88" stroke-width=".9"/><circle cx="120" cy="120" r="84" stroke-width=".5" stroke-dasharray="1 3.2"/></g>
-<text><textPath href="#sealtxt" startOffset="0">PREPARACIÓN · EXAMEN DE GRADO · DERECHO · CHILE · IUSTITIA ·</textPath></text><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
-<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
-<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
-<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
-<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg><svg class="seal med" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="104" stroke-width=".6" stroke-dasharray="1 3.2"/></g>
-<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
-<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
-<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
-<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
-<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg><div class="demo" id="demo" aria-label="Pregunta de muestra"></div></div>
-</div>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1><span class="linea">Sabes más de</span> <em class="linea">lo que recuerdas.</em></h1>
+      <p>Prepara tu examen de grado en Derecho. Recupera tus conocimientos de Civil, Procesal y Constitucional, practica a tu ritmo y llega con confianza a la comisión.</p>
+      <div class="cta fc-choices" role="group" aria-label="¿Cómo quieres practicar?">
+        <button type="button" class="btn" id="start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg><span>Preguntas<small>Práctica de examen</small></span></button>
+        <button type="button" class="btn" id="fc-start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16 2 6l14-4 1 3M7 8h14v13H7zM11 12h6m-6 4h4"/></svg><span>Flashcards<small id="fc-home-label">Repaso rápido</small></span></button>
+      </div>
+      <div id="seguir" hidden></div>
+      <button type="button" class="ghost link fc-tune" id="tune"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> Ajustar mi estudio</button>
+      <button type="button" class="ghost link fc-tune" id="con-reloj"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 9v4l2.5 2M9 2h6M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/></svg> Usar temporizador</button>
+    </div>
+    <div class="art"><picture>
+      <source type="image/avif" srcset="img/justicia-480.avif 480w, img/justicia-720.avif 720w, img/justicia-1080.avif 1080w" sizes="(max-width: 480px) 78vw, (max-width: 720px) 330px, (max-width: 1336px) 41vw, 541px">
+      <img src="img/justicia-720.webp" srcset="img/justicia-480.webp 480w, img/justicia-720.webp 720w, img/justicia-1080.webp 1080w" sizes="(max-width: 480px) 78vw, (max-width: 720px) 330px, (max-width: 1336px) 41vw, 541px" width="1286" height="1223" alt="Grabado de la Justicia con los ojos vendados y una balanza en la mano" decoding="async" fetchpriority="high">
+    </picture></div>
+  </div>
 
-<div class="band"><div class="wrap">
-<h2>Cómo funciona</h2>
-<div class="steps">
-<div><h3>Elige</h3><p>Materias, temas y nivel: básico, medio o difícil.</p></div>
-<div><h3>Responde</h3><p>Escribe o dicta, como ante la comisión. Si te trabas, pide una pista.</p></div>
-<div><h3>Corrige</h3><p>Mira tu porcentaje, lo que te faltó y la idea clave en una frase, con su artículo.</p></div>
-</div>
-</div></div>
+  <div class="figures">
+    <div class="wrap puertas" id="puertas"></div>
+    <div class="wrap stats" id="hstats" hidden><div><b>30</b><span>cédulas</span></div><div><b>206</b><span>preguntas con respuesta modelo</span></div><div><b>3</b><span>materias</span></div><div><b>3</b><span>niveles de dificultad</span></div></div>
+  </div>
+
+  <div class="band">
+    <div class="wrap guide">
+      <div>
+        <h2>Cómo funciona</h2>
+        <div class="steps">
+          <div><h3>Elige</h3><p>Elige las preguntas de examen o repasa con flashcards. Puedes ajustar las materias y el nivel.</p></div>
+          <div><h3>Responde</h3><p>En el examen, escribe o dicta tu respuesta. Con flashcards, respóndete en voz alta y gira la tarjeta.</p></div>
+          <div><h3>Corrige</h3><p>Compara tu respuesta con el modelo. En las flashcards, indica cuánto recordaste para programar el próximo repaso.</p></div>
+        </div>
+      </div>
+      <div class="sample">
+        <div class="sample-head">Pregunta de muestra<svg class="seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><path id="sealtxt" d="M120 120m-99 0a99 99 0 1 1 198 0a99 99 0 1 1-198 0"/></defs>
+<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="88" stroke-width=".9"/><circle cx="120" cy="120" r="84" stroke-width=".5" stroke-dasharray="1 3.2"/></g>
+<text><textPath href="#sealtxt" startOffset="0">PREPARACIÓN · EXAMEN DE GRADO · DERECHO · CHILE · IUSTITIA ·</textPath></text><g fill="currentColor" transform="translate(120 120) scale(.23) translate(-254 -257)"><path d="M312 29 317 121H289C270 70 243 45 205 45C150 45 112 102 112 185C112 251 138 297 181 306Q189 270 213 240V201Q213 188 190 186V166H343L342 181C301 191 288 201 288 225V282C241 316 215 337 164 337C82 337 20 270 20 186C20 95 100 22 202 22C246 22 271 34 289 34Q295 34 300 29Z"/><path d="M299 277V224Q299 210 308 204C327 191 352 184 381 184C417 184 438 194 450 194Q455 194 459 189H471L478 284H451C435 240 410 212 378 212C347 212 316 240 299 277Z"/><path d="M179 348C219 345 256 324 294 293Q288 314 288 340C288 413 320 457 368 457C408 457 441 426 463 373L488 377L470 461C425 476 393 492 340 492C249 492 182 431 179 348Z"/></g></svg></div>
+        <div class="demo" id="demo" role="group" aria-label="Pregunta de muestra"></div>
+      </div>
+    </div>
+  </div>
 
 <div class="band"><div class="wrap">
 <h2>Qué incluye</h2>
 <div class="inc" id="inc"></div>
 </div></div>
 
-<div class="band"><div class="wrap">
+<div class="band"><div class="wrap questions">
 <h2>Antes de tu examen</h2>
 <div class="faq">
 <details><summary>¿Cómo es el examen de grado en Chile?</summary>
@@ -86,13 +137,22 @@
 <p>Un orden simple: concepto, requisitos o elementos, efectos y la norma que lo regula. Cada respuesta modelo de este sitio sigue ese orden y trae su artículo.</p></details>
 </div>
 </div></div>
+  <div class="band author">
+    <div class="wrap">
+      <h2>De estudiante a estudiante.</h2>
+      <div>
+        <p>Sé lo que significa enfrentarse a años de apuntes y sentir que no recuerdas nada. Grado Chile nace para hacer ese proceso un poco más llevadero.</p>
+        <p class="signature"><b>José Aguayo</b> · Creador de Grado Chile</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- AJUSTES -->
 <section id="v-ajustes" class="wrap page" hidden>
-<h1>Ajusta tu práctica</h1>
-<p class="lead">Elige qué quieres que te pregunten. Puedes cambiarlo cuando quieras.</p>
-<div class="set"><h2>Materias y temas</h2><div class="mats" id="mats"></div></div>
+<div class="cab"><div><h1>Ajusta tu práctica</h1>
+<p class="lead">Elige qué quieres que te pregunten. Puedes cambiarlo cuando quieras.</p></div><div class="escena"><img class="de-dia" src="gc/estados/inicio-estudio.webp" width="960" height="439" alt="" loading="lazy" decoding="async"><img class="de-noche" src="gc/estados/inicio-estudio-oscuro.webp" width="960" height="439" alt="" loading="lazy" decoding="async"></div></div>
+<div class="set"><h2>Materias y temas</h2><div class="row" id="atajos" role="group" aria-label="Selección rápida de materias"></div><div class="mats" id="mats"></div></div>
 <div class="set"><h2>Niveles</h2><div class="row" id="lvls"></div></div>
 <div class="set"><h2>Modo</h2>
 <div class="modes">
@@ -100,40 +160,131 @@
 <label class="mode"><input type="radio" name="mode" id="mode-ronda" value="ronda"><div><b>Ronda mixta</b><span>Preguntas sueltas de distintos temas, mezcladas, priorizando las que no sabías. <span class="row" style="margin-top:8px"><label for="rn">Cantidad</label> <select id="rn"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="0">Todas</option></select></span></span></div></label>
 </div></div>
 <div class="set"><h2>Tu progreso</h2>
-<label class="sw"><input type="checkbox" id="savep"><span><b>Guardar mi progreso en este navegador</b><br><span class="fine">Queda solo en este navegador y no se envía a nadie. Si no lo activas, todo se borra al cerrar la página. Puedes borrarlo cuando quieras.</span></span></label>
+<label class="sw"><input type="checkbox" id="savep"><span><b>Guardar mi progreso en este navegador</b><br><span class="fine">Viene activado. Incluye las fechas de repaso de las flashcards y los días de práctica para calcular tu racha. Queda solo en este navegador y no se envía a nadie. Si lo apagas, se borra lo guardado y nada queda al cerrar la página.</span></span></label>
 <div id="saveconf"></div>
 </div>
-<div class="go"><p id="selsum"></p><button type="button" class="btn" id="begin">Comenzar</button></div>
+<div class="set install">
+  <h2>Estudiar sin conexión</h2>
+  <p id="offline-info" class="fine" role="status">Comprobando la disponibilidad sin conexión…</p>
+  <button class="ghost" id="install" type="button" hidden>Instalar Grado Chile</button>
+  <details id="install-guide" hidden>
+    <summary>Cómo instalar en este dispositivo</summary>
+    <p>En iPhone o iPad, abre el sitio en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». En Android o computador, busca «Instalar» o «Añadir a pantalla de inicio» en el menú de tu navegador, si está disponible.</p>
+  </details>
+</div>
+<div class="go"><p id="selsum"></p><button type="button" class="btn" id="begin">Preguntas</button><button class="btn" id="fc-begin" type="button">Flashcards</button></div>
 </section>
 
 <!-- PRÁCTICA -->
 <section id="v-practica" class="wrap page" hidden>
+<div class="fc-tabs" role="group" aria-label="Modo de práctica">
+  <button type="button" id="fc-normal" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>Preguntas</button>
+  <button type="button" id="fc-tab" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16 2 6l14-4 1 3M7 8h14v13H7zM11 12h6m-6 4h4"/></svg><span>Flashcards<span class="badge" data-pend hidden></span></span></button>
+</div>
+<p id="filtro" class="fine" hidden></p>
+<p id="aviso" class="sr-only" role="status"></p>
+<div id="fc-view" hidden>
+  <div class="fc-top"><h1>Repaso rápido</h1><button type="button" class="ghost" id="fc-settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Configurar</button></div>
+  <div id="fc-session"></div>
+  <div id="fc-reminder"></div>
+  <p class="fine" role="status" id="fc-status"></p>
+</div>
+<button type="button" id="focus-mode" class="ghost" aria-pressed="false" hidden><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M9 12h6"/></svg><span>Concentración</span></button>
 <div id="pr"></div>
+<div class="faq ayuda"><details><summary>Ayuda para practicar</summary>
+<ul>
+<li><b>Porcentaje de cercanía.</b> Compara los conceptos y artículos de tu respuesta con el modelo. No juzga tu razonamiento.</li>
+<li><b>La sabía, a medias o no la sabía.</b> Es tu propia evaluación. Lo que no sabías vuelve primero en la ronda mixta.</li>
+<li><b>Valoración de las flashcards.</b> «Otra vez» repite la tarjeta en la ronda, «Me costó» la trae mañana y «Bien» o «Fácil» la dejan para más adelante. Si te equivocas, pulsa «Deshacer».</li>
+<li><b>Guardado.</b> Viene activado y queda solo en este navegador. Puedes apagarlo en <a href="#ajustes">Ajustar</a>.</li>
+<li><b>Temporizador.</b> Estudia en bloques de 15, 25 o 50 minutos con descansos. Puedes responder cédulas, leerlas con sus respuestas o usar flashcards.</li>
+<li class="fc-keys"><b>Teclas en flashcards.</b> Espacio gira la tarjeta, 1 a 4 la valoran y Z deshace la última valoración.</li>
+</ul></details></div>
 </section>
 
 <!-- PROGRESO -->
 <section id="v-progreso" class="wrap page" hidden>
 <h1>Mi progreso</h1>
+<div id="fc-report"></div>
+<p class="fine bloques-hoy" hidden></p>
 <div id="pg"></div>
+<p id="storage-note" class="fine" role="status" hidden></p>
 </section>
 </main>
 
 <footer class="wrap">
 <svg class="seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><path id="sealtxt2" d="M120 120m-99 0a99 99 0 1 1 198 0a99 99 0 1 1-198 0"/></defs>
 <g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="117" stroke-width="1.2"/><circle cx="120" cy="120" r="112" stroke-width=".6"/><circle cx="120" cy="120" r="88" stroke-width=".9"/><circle cx="120" cy="120" r="84" stroke-width=".5" stroke-dasharray="1 3.2"/></g>
-<text><textPath href="#sealtxt2" startOffset="0">PREPARACIÓN · EXAMEN DE GRADO · DERECHO · CHILE · IUSTITIA ·</textPath></text><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="120" cy="58" r="4.5"/><path d="M120 62.5V164"/><path d="M64 84Q120 72 176 84"/><circle cx="120" cy="77" r="3"/>
-<circle cx="64" cy="84" r="2.4"/><circle cx="176" cy="84" r="2.4"/>
-<path d="M64 86L46 130M64 86L82 130M176 86L158 130M176 86L194 130"/>
-<path d="M40 130H88Q86 146 64 147Q42 146 40 130Z"/><path d="M152 130H200Q198 146 176 147Q154 146 152 130Z"/>
-<path d="M112 92Q120 98 128 92M114 164H126L132 170H108Z"/><path d="M96 170H144V176H96Z"/><path d="M88 176H152V183H88Z"/></g></svg>
+<text><textPath href="#sealtxt2" startOffset="0">PREPARACIÓN · EXAMEN DE GRADO · DERECHO · CHILE · IUSTITIA ·</textPath></text><g fill="currentColor" transform="translate(120 120) scale(.23) translate(-254 -257)"><path d="M312 29 317 121H289C270 70 243 45 205 45C150 45 112 102 112 185C112 251 138 297 181 306Q189 270 213 240V201Q213 188 190 186V166H343L342 181C301 191 288 201 288 225V282C241 316 215 337 164 337C82 337 20 270 20 186C20 95 100 22 202 22C246 22 271 34 289 34Q295 34 300 29Z"/><path d="M299 277V224Q299 210 308 204C327 191 352 184 381 184C417 184 438 194 450 194Q455 194 459 189H471L478 284H451C435 240 410 212 378 212C347 212 316 240 299 277Z"/><path d="M179 348C219 345 256 324 294 293Q288 314 288 340C288 413 320 457 368 457C408 457 441 426 463 373L488 377L470 461C425 476 393 492 340 492C249 492 182 431 179 348Z"/></g></svg>
 <p><b>Hecho por José Aguayo.</b></p>
 <p>Fuentes: Código Civil, Código de Procedimiento Civil, Código Orgánico de Tribunales y Constitución Política de la República, contrastados con su texto vigente en <a href="https://www.bcn.cl/leychile">bcn.cl</a> (la Constitución, en su versión del 16 de abril de 2026), además de apuntes de cátedra y manuales de estudio.</p>
 <p>Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" rel="license">CC BY-NC 4.0</a>: puedes compartirlo y adaptarlo citando al autor, sin fines comerciales.</p>
 <p>Es material de estudio: no reemplaza la bibliografía ni el cedulario de tu facultad. Ante cualquier duda, verifica el texto vigente de la norma en bcn.cl.</p>
 </footer>
 
-<script src="js/datos.js"></script>
-<script src="js/app.js"></script>
+<dialog id="fc-context" aria-labelledby="fc-context-title">
+  <div class="fc-top"><h2 id="fc-context-title">Contexto de la cédula</h2><button class="fc-x" type="button" aria-label="Cerrar contexto" id="fc-context-close">×</button></div>
+  <p class="fine">Estas son las preguntas que preceden a tu tarjeta en la cédula original.</p>
+  <ol></ol>
+  <form method="dialog"><button class="btn">Volver a la tarjeta</button></form>
+</dialog>
+<dialog id="fc-dialog" aria-labelledby="fc-title">
+  <form id="fc-form">
+    <div class="fc-top"><h2 id="fc-title">Configura tu repaso</h2><button type="button" class="fc-x" aria-label="Cerrar" id="fc-close">×</button></div>
+    <label for="fc-subject">Materia</label>
+    <select id="fc-subject"></select>
+    <fieldset><legend>Tarjetas por ronda</legend>
+      <div class="fc-qty">
+        <label><input type="radio" name="size" value="5" checked>5</label>
+        <label><input type="radio" name="size" value="10">10</label>
+        <label><input type="radio" name="size" value="20">20</label>
+      </div>
+    </fieldset>
+    <label for="fc-order">Orden de repaso</label>
+    <select id="fc-order">
+      <option value="auto">Pendientes y luego nuevas</option>
+      <option value="due">Solo pendientes</option>
+      <option value="free">Libre · incluir las programadas</option>
+    </select>
+    <p class="fine" id="fc-available" aria-live="polite"></p>
+    <p class="fine">Para cambiar temas y niveles, ve a <a href="#ajustes" id="fc-all-settings">Ajustar</a>. El modo de examen y su cantidad se aplican solo a Preguntas.</p>
+    <button type="submit" class="btn" id="fc-submit">Comenzar ronda</button>
+  </form>
+</dialog>
+<div id="aviso-fijo" role="status"></div>
+<dialog id="bloque" aria-labelledby="bloque-titulo">
+  <div class="fc-top"><h2 id="bloque-titulo">Estudia por bloques</h2><button type="button" class="fc-x" aria-label="Cerrar" id="bloque-cerrar">×</button></div>
+  <form id="bloque-form">
+    <fieldset><legend>¿Qué harás?</legend>
+      <div class="fc-qty">
+        <label><input type="radio" name="modo" value="responder" checked>Responder</label>
+        <label><input type="radio" name="modo" value="leer">Leer</label>
+        <label><input type="radio" name="modo" value="flash">Flashcards</label>
+      </div>
+      <p class="fine" id="bloque-que" aria-live="polite"></p>
+    </fieldset>
+    <div id="bloque-cual"><label for="bloque-ced">Cédula</label><select id="bloque-ced"></select></div>
+    <fieldset><legend>Minutos por bloque</legend>
+      <div class="fc-qty">
+        <label><input type="radio" name="min" value="15">15</label>
+        <label><input type="radio" name="min" value="25" checked>25</label>
+        <label><input type="radio" name="min" value="50">50</label>
+      </div>
+      <p class="fine" id="bloque-descanso" aria-live="polite"></p>
+    </fieldset>
+    <label class="bloque-son"><input type="checkbox" id="bloque-sonido" checked>Avisar con un sonido</label>
+    <button type="submit" class="btn">Comenzar bloque</button>
+  </form>
+  <div id="bloque-marcha" hidden>
+    <p id="bloque-fase"></p>
+    <p id="bloque-t" role="timer" aria-live="off"></p>
+    <div class="mbar" aria-hidden="true"><i id="bloque-barra"></i></div>
+    <p class="fine" id="bloque-hecho"></p>
+    <div class="row"><button type="button" class="btn" id="bloque-pausa">Pausar</button><button type="button" class="ghost" id="bloque-fin">Terminar antes</button></div>
+  </div>
+  <p class="fine bloques-hoy" hidden></p>
+</dialog>
+<template id="escena-fin"><div class="escena"><img class="de-dia" src="gc/estados/ronda-terminada.webp" width="960" height="439" alt="" loading="lazy" decoding="async"><img class="de-noche" src="gc/estados/ronda-terminada-oscuro.webp" width="960" height="439" alt="" loading="lazy" decoding="async"></div></template>
+<noscript><p class="wrap">Grado Chile necesita JavaScript para mostrar las preguntas y las flashcards.</p></noscript>
 </body>
 </html>

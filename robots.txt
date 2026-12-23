@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grado-chile.vercel.app/sitemap.xml

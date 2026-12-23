@@ -1,0 +1,8 @@
+# Solo se publica el sitio
+*.zip
+*.md
+.claude
+.impeccable
+.env*
+node_modules
+*.log
