@@ -1,0 +1,103 @@
+/* Grado Chile · Sistema de diseño · CC BY-NC 4.0
+   Todas las medidas, colores y tiempos salen de aquí. Guía de uso en docs/SISTEMA-DE-DISENO.md. */
+@font-face { font-family: "Old Standard TT"; src: url("../fonts/old-standard.woff2") format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: "Libre Franklin"; src: url("../fonts/libre-franklin.woff2") format("woff2"); font-weight: 400 700; font-display: swap }
+/* Alternativas del sistema con el mismo ancho: evitan que el texto salte al cargar las fuentes. */
+@font-face { font-family: "Serif sistema"; src: local("Georgia"); size-adjust: 97.5%; ascent-override: 78%; descent-override: 25% }
+@font-face { font-family: "Sans sistema"; src: local("Arial"); size-adjust: 102.4%; ascent-override: 95%; descent-override: 24% }
+
+:root {
+  color-scheme: light;
+  /* Marca */
+  --noche: #101c2c; --papel: #faf9f6; --champagne: #d6b779; --crema: #f8f1e1; --oro-tapa: #ecd6a4;
+  --tapa-pro: #22406a; --tapa-civ: #345c4e; --tapa-con: #6b4d22;
+  /* Superficies y tintas */
+  --fondo: var(--papel); --hoja: #fff; --banda: #f1efe8; --hundido: #f4f3ee;
+  --tinta-1: var(--noche); --tinta-2: #4a5566; --bronce: #7a581c;
+  --linea: #dddcd5; --borde: #8b929b; --velo: #e9eef4;
+  --accion: var(--noche); --sobre-accion: #fff; --accion-toque: #26456a;
+  --foco: #2a6cab;
+  /* Estados: siempre van con ícono o texto, nunca solos */
+  --listo: #2f6b52; --medio: #8a5a00; --no: #a53442;
+  --listo-f: #e3efe8; --medio-f: #f8edd3; --no-f: #fae9ea;
+  /* Actividad: una sola tinta, de clara a oscura */
+  --act-0: #eceae3; --act-1: #b9cbe0; --act-2: #7d9dc2; --act-3: #44699a; --act-4: #22406a;
+  --tapa: var(--noche); --tinta: var(--noche); --tinta-pro: var(--tapa-pro); --tinta-civ: var(--tapa-civ); --tinta-con: var(--tapa-con);
+  /* Letra */
+  --imprenta: "Old Standard TT", "Serif sistema", Georgia, "Times New Roman", serif;
+  --palo: "Libre Franklin", "Sans sistema", system-ui, sans-serif;
+  --t-menor: .9375rem; --t-base: 1.0625rem; --t-boton: 1rem; --t-lectura: 1.1563rem;
+  --t-pregunta: clamp(1.5rem, 1.25rem + 1.1vw, 1.875rem);
+  --t-h1: clamp(2rem, 1.5rem + 2.1vw, 3rem); --t-h2: clamp(1.5rem, 1.3rem + .8vw, 1.875rem); --t-h3: 1.3125rem;
+  --aire-ui: 1.5; --aire-lectura: 1.7;
+  /* Espacio */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px; --e8: 72px;
+  --medida: 41rem; --control: 46px; --radio: 3px;
+  /* Movimiento */
+  --d-toque: 150ms; --d-normal: 220ms; --d-giro: 320ms; --curva: cubic-bezier(.22,1,.36,1); --curva-giro: cubic-bezier(.5,.05,.2,1);
+  --menu-movil: 0px; --teclado: 0px;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --fondo: #101923; --hoja: #172330; --banda: #141f2b; --hundido: #1d2b3a;
+  --tinta-1: #f4f0e6; --tinta-2: #bcc6cf; --bronce: #e3c383;
+  --linea: #304152; --borde: #728293; --velo: #24364a;
+  --accion: #e3c383; --sobre-accion: #101923; --accion-toque: #f0d499;
+  --foco: #8cc0f2;
+  --listo: #8fd6ae; --medio: #f4c974; --no: #ffadb8;
+  --listo-f: #1c3a31; --medio-f: #3a3120; --no-f: #432933;
+  --act-0: #22303f; --act-1: #35506f; --act-2: #5479a3; --act-3: #86abd4; --act-4: #c3dcf6;
+  --tinta: var(--oro-tapa); --tinta-pro: #a9c6ec; --tinta-civ: #a4d3bf; --tinta-con: #e3c08c;
+}
+:root[data-contraste=alto] { --tinta-2: #1f2937; --linea: #5f6773; --borde: #2b3441; --bronce: #573c0c; --listo: #174c37; --medio: #613e00; --no: #86202e; --fondo: #fff; --banda: #f3f3f0 }
+:root[data-contraste=alto][data-theme=dark] { --fondo: #060b11; --hoja: #0b131c; --banda: #0b131c; --tinta-1: #fff; --tinta-2: #e8edf2; --linea: #8b9cad; --borde: #c6d2dd; --bronce: #ffdf9e; --listo: #a9efc8; --medio: #ffd98a; --no: #ffc4cc }
+:root[data-letra=simple] { --imprenta: var(--palo) }
+:root[data-letra=sistema] { --imprenta: Verdana, "Segoe UI", Roboto, system-ui, sans-serif; --palo: Verdana, "Segoe UI", Roboto, system-ui, sans-serif }
+:root:is([data-letra=simple],[data-letra=sistema]) { --t-pregunta: clamp(1.35rem, 1.15rem + .9vw, 1.65rem); --t-h1: clamp(1.8rem, 1.4rem + 1.6vw, 2.5rem) }
+:root[data-aire=amplio] { --aire-ui: 1.75; --aire-lectura: 2 }
+
+/* Materias: color de tapa, tinta legible y emblema */
+[data-m=pro]{--tapa:var(--tapa-pro);--tinta:var(--tinta-pro);--emblema:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cg fill='%2322406A'%3E%3Cpath d='M40 120V94Q40 82 52 82H181L218 119H308V354L354 316 400 354V119H480Q492 119 492 131V400Q492 412 480 412H32Q20 412 20 400V132Q20 120 32 120Z'/%3E%3Cpath d='M330 119H378V310L354 290 330 310Z'/%3E%3C/g%3E%3C/svg%3E")}
+[data-m=civ]{--tapa:var(--tapa-civ);--tinta:var(--tinta-civ);--emblema:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cg fill='%23345C4E'%3E%3Cg transform='translate(256 256) scale(.978 1.055) translate(-768 -175)'%3E%3Cpath d='M512 151 583 19 643 51 572 183ZM1024 151 953 19 893 51 964 183Z'/%3E%3Cpath d='M664 54Q684 61 728 56L687 94C651 129 693 184 735 158L780 127Q786 122 793 128L899 219C919 236 896 263 876 248L805 187 792 202 857 258C875 274 853 302 834 286L773 234 760 249 813 295C832 312 809 337 790 322L785 318Q785 276 746 277Q742 247 709 248Q704 218 672 219Q664 181 630 187L608 204 591 186Z'/%3E%3Cpath d='M613 230 635 208Q646 199 657 210Q668 220 657 232L635 255C620 271 597 246 613 230ZM647 271 674 241C690 223 716 245 699 265L671 295C656 312 631 288 647 271ZM686 299 710 272C726 254 752 277 735 296L711 323C694 340 669 318 686 299ZM729 323 747 302C760 287 783 308 770 323L751 344C737 360 714 339 729 323Z'/%3E%3Cpath d='M872 54C817 76 792 17 751 60L701 108C683 125 704 153 726 139L767 111Q786 96 806 112L909 200 945 186Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+[data-m=con]{--tapa:var(--tapa-con);--tinta:var(--tinta-con);--emblema:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cg fill='%236B4D22'%3E%3Cpath d='M42 110Q140 64 245 123V383Q144 328 42 375Z'/%3E%3Cpath d='M0 145H21V404Q138 350 247 405H256V432Q146 384 0 438Z'/%3E%3Cg transform='translate(512 0) scale(-1 1)'%3E%3Cpath d='M42 110Q140 64 245 123V383Q144 328 42 375Z'/%3E%3Cpath d='M0 145H21V404Q138 350 247 405H256V432Q146 384 0 438Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100%; accent-color: var(--accion); scroll-padding: 16px 0 calc(var(--menu-movil) + 90px) }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--tinta-1); background: var(--fondo); font: var(--t-base)/var(--aire-ui) var(--palo); -webkit-font-smoothing: antialiased; padding-bottom: var(--menu-movil) }
+main { flex: 1 }
+h1, h2, h3, h4 { margin: 0; font: 400 1rem/1.2 var(--imprenta); letter-spacing: -.008em; overflow-wrap: break-word; text-wrap: balance }
+h1 { font-size: var(--t-h1); line-height: 1.12 }
+h2 { font-size: var(--t-h2) }
+h3 { font-size: var(--t-h3); line-height: 1.3 }
+h4 { font: 600 var(--t-menor)/1.4 var(--palo); letter-spacing: 0 }
+p, ul, ol, dl, dd, blockquote, fieldset { margin: 0; padding: 0; border: 0 }
+p { text-wrap: pretty }
+ul, ol { list-style: none }
+legend { padding: 0 }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+button, input, select, textarea { font: inherit; color: inherit; max-width: 100% }
+button { background: none; border: 0; padding: 0 }
+button, a, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button, select, summary, label:has(input), [type=checkbox], [type=radio] { cursor: pointer }
+:disabled { cursor: not-allowed }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px }
+/* Los títulos reciben el foco al cambiar de vista, pero no son controles. */
+[tabindex="-1"]:focus-visible { outline: none }
+::selection { background: #ecd59e; color: var(--noche) }
+::placeholder { color: var(--tinta-2); opacity: 1 }
+mark { background: #f1dfb0; color: var(--noche); padding: 0 .05em }
+.solo-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.ancho { width: min(100% - 2*clamp(18px, 4.6vw, 56px), 1176px); margin-inline: auto }
+.sin-portada #cubierta { display: none }
+.saltar { position: absolute; left: 12px; top: 8px; z-index: 50; padding: 12px 18px; background: var(--accion); color: var(--sobre-accion); border-radius: var(--radio); transform: translateY(-160%) }
+.saltar:focus { transform: none }
+.icono { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none }
+
+/* Movimiento reducido: desde el sistema o desde Preferencias */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important } }
+[data-mov=reducido] *, [data-mov=reducido] *::before, [data-mov=reducido] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important }
+@media (max-width: 760px) { :root { --menu-movil: calc(64px + env(safe-area-inset-bottom, 0px)) } }

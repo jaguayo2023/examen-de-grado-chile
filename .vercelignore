@@ -6,3 +6,7 @@
 .env*
 node_modules
 *.log
+/docs
+/pruebas
+/package.json
+/package-lock.json
