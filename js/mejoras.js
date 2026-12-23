@@ -1,4 +1,4 @@
-/* Grado Chile · Tema, concentración, gráficos, actividad e instalación · José Aguayo · CC BY-NC 4.0
+/* Grado Chile · Tema, concentración, gráficos, actividad e instalación · CC BY-NC 4.0
    Mejoras de interfaz independientes del banco y de la evaluación original. */
 (() => {
   'use strict';

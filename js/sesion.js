@@ -1,4 +1,4 @@
-/* Grado Chile · Continuidad y selección rápida · José Aguayo · CC BY-NC 4.0
+/* Grado Chile · Continuidad y selección rápida · CC BY-NC 4.0
    Recuerda la última cédula abierta y ofrece atajos en Ajustar. Usa los controles que ya
    existen; no cambia las reglas de app.js. Solo guarda si el estudiante activó el guardado. */
 (() => {

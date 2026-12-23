@@ -1,4 +1,4 @@
-/* Grado Chile · Guardado, filtros, búsqueda y borradores · José Aguayo · CC BY-NC 4.0
+/* Grado Chile · Guardado, filtros, búsqueda y borradores · CC BY-NC 4.0
    Avisa lo que está pasando y ofrece cómo volver atrás. Usa los controles que ya existen;
    no cambia las reglas de app.js ni el banco de preguntas. */
 (() => {

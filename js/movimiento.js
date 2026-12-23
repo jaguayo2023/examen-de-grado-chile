@@ -1,4 +1,4 @@
-/* Grado Chile · Movimiento · José Aguayo · CC BY-NC 4.0
+/* Grado Chile · Movimiento · CC BY-NC 4.0
    Transiciones entre vistas, revelado de secciones y respuesta visual de las preguntas.
    Los tiempos y las curvas están en css/movimiento.css. Nada de esto retrasa una acción:
    el cambio ocurre primero y la animación lo acompaña. */

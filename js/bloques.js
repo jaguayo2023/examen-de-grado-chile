@@ -1,4 +1,4 @@
-/* Grado Chile · Bloques de estudio con temporizador y lectura de cédulas · José Aguayo · CC BY-NC 4.0
+/* Grado Chile · Bloques de estudio con temporizador y lectura de cédulas · CC BY-NC 4.0
    El tiempo se calcula con la hora de término, así que sigue bien aunque la pestaña quede atrás.
    Los avisos nunca quitan el foco ni tapan lo que se está escribiendo. */
 (() => {

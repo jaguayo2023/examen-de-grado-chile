@@ -1,4 +1,4 @@
-/* Grado Chile · Flashcards · José Aguayo · CC BY-NC 4.0
+/* Grado Chile · Flashcards · CC BY-NC 4.0
    Vista adicional de Practicar. No modifica las respuestas ni las notas del examen. */
 (() => {
   'use strict';
