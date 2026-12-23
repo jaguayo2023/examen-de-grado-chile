@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const { abrir, avisar, cerrarAviso, guarda } = window.GradoApoyo;
+  const { abrir, avisar, cerrarAviso, volverFoco, guarda, lugarActual } = window.GradoApoyo;
   const { day } = window.GradoRepaso;
   const cedulas = new Map(window.CEDULAS.map(c => [c.id, c]));
   const leer = (caja, k) => { try { return JSON.parse(caja().getItem(k)); } catch { return null; } };
@@ -49,7 +49,9 @@
     const m = crear('div', 'material');
     m.dataset.c = c.id;
     const guia = crear('p', 'fine', 'Lee con calma y luego responde sin mirar.');
-    m.append(guia);
+    const arriba = crear('div', 'guia');
+    arriba.append(guia, boton('Volver a responder', 'responder'));
+    m.append(arriba);
     c.qs.forEach((q, i) => {
       if (!window.GradoTarjetas.disponible(c.id + '-' + i)) return;
       const s = crear('section');
@@ -76,6 +78,7 @@
   const reloj = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const anotar = () => poner(sesion, kBloque, S);
   function sumar(min, n) {
+    if (guarda()) hoy = leer(local, kHoy) || hoy;
     const h = deHoy();
     h.min += min;
     h.n += n;
@@ -104,18 +107,22 @@
     });
   }
   function estudiar() {
-    cerrarAviso();
+    cerrarAviso('bloque');
     S = { fase: 'estudio', modo: gusto.modo, min: gusto.min, n: S?.n || 0, dur: gusto.min * 6e4, fin: Date.now() + gusto.min * 6e4, pausa: null, ids: [] };
+    prepararSonido();
     anotar();
     pintar();
+    volverFoco();
   }
   const largo = () => S.n > 0 && S.n % 4 === 0 ? 15 : descanso[S.min];
   function descansar() {
-    cerrarAviso();
+    cerrarAviso('bloque');
     const ms = largo() * 6e4;
     Object.assign(S, { fase: 'descanso', dur: ms, fin: Date.now() + ms, pausa: null });
+    prepararSonido();
     anotar();
     pintar();
+    volverFoco();
   }
   function terminar() {
     const era = S.fase;
@@ -124,15 +131,30 @@
     anotar();
     sonar();
     pintar();
-    if (era === 'estudio') avisar('Terminaste un bloque de ' + S.min + ' minutos. ' + resumen(), [['Descansar ' + largo() + ' min', descansar], ['Otro bloque', estudiar]]);
-    else avisar('Se acabó el descanso.', [['Comenzar otro bloque', estudiar]]);
+    S.tras = era;
+    anotar();
+    anunciar();
+  }
+  function anunciar() {
+    if (S.tras === 'estudio') avisar('Terminaste un bloque de ' + S.min + ' minutos. ' + resumen(), [['Descansar ' + largo() + ' min', descansar], ['Otro bloque', estudiar]], 'bloque');
+    else avisar('Se acabó el descanso.', [['Otro bloque', estudiar]], 'bloque');
   }
   function dejar() {
-    if (S?.fase === 'estudio') { const min = Math.floor((S.dur - resta()) / 6e4); if (min) sumar(min, 0); }
-    S = null;
+    // La serie se conserva, así que el descanso largo llega igual. Si fue un toque por error, se retoma.
+    const antes = { ...S, pausa: resta() }, previo = { ...deHoy() }, min = S.fase === 'estudio' ? Math.floor((S.dur - resta()) / 6e4) : 0;
+    if (min) sumar(min, 0);
+    Object.assign(S, { fase: 'espera', tras: 'nada' });
     anotar();
-    cerrarAviso();
     pintar();
+    avisar(antes.fase === 'descanso' ? 'Terminaste el descanso.' : min ? 'Terminaste antes: sumaste ' + uno(min, 'minuto', 'minutos') + '. ' + resumen() : 'Bloque cancelado.', [['Otro bloque', estudiar], ['Retomar', () => {
+      S = { ...antes, fin: Date.now() + antes.pausa, pausa: null };
+      hoy = previo;
+      if (guarda()) poner(local, kHoy, hoy);
+      anotar();
+      cerrarAviso('bloque');
+      pintar();
+      volverFoco();
+    }]], 'bloque');
   }
   function pausar() {
     if (S.pausa === null) S.pausa = resta();
@@ -150,6 +172,7 @@
     const b = $('reloj'), foco = $('focus-mode');
     b.classList.toggle('activo', si);
     b.dataset.fase = si ? S.fase : '';
+    b.classList.toggle('pausa', pausa);
     $('reloj-t').textContent = si ? t : 'Temporizador';
     const m = si ? Math.ceil(resta() / 6e4) : -1;
     if (minuto !== m + S?.fase + pausa) {
@@ -159,10 +182,11 @@
     if (si) foco.dataset.reloj = t; else delete foco.dataset.reloj;
     const nombre = (si ? (pausa ? 'En pausa' : t) + ' · ' : '') + titulo();
     if (document.title !== nombre) document.title = nombre;
+    if (form.hidden && !si) llenar();
     form.hidden = si;
     $('bloque-marcha').hidden = !si;
     if (si) {
-      $('bloque-fase').textContent = S.fase === 'estudio' ? 'Bloque ' + (S.n + 1) + ' · ' + modos[S.modo][0] : 'Descanso';
+      $('bloque-fase').textContent = (pausa ? 'En pausa · ' : '') + (S.fase === 'estudio' ? 'Bloque ' + (S.n + 1) + ' · ' + modos[S.modo][0] : 'Descanso');
       $('bloque-t').textContent = t;
       $('bloque-barra').style.width = 100 - resta() / S.dur * 100 + '%';
       $('bloque-hecho').textContent = S.fase === 'estudio' ? resumen() || 'Aquí verás las preguntas que marques en este bloque.' : 'Levántate, toma agua y vuelve.';
@@ -186,6 +210,9 @@
     form.elements.modo.value = gusto.modo;
     form.elements.min.value = gusto.min;
     $('bloque-sonido').checked = gusto.sonido;
+    const hay = window.GradoTarjetas.cuantas();
+    form.querySelector('[type=submit]').disabled = !hay;
+    $('bloque-vacio').hidden = !!hay;
     explicar();
   }
   const primera = c => c.qs.map((q, i) => c.id + '-' + i).find(id => window.GradoTarjetas.disponible(id));
@@ -201,8 +228,16 @@
     dialogo.showModal();
   }
   function ir(modo, ced) {
-    if (modo === 'flash') { $('fc-start').click(); return; }
-    const id = ced ? primera(cedulas.get(ced)) : $('seguir').querySelector('[data-try]')?.dataset.try;
+    if (modo === 'flash') {
+      if ($('v-practica').classList.contains('using-fc') && !$('v-practica').hidden) return;
+      $('fc-start').click();
+      return;
+    }
+    // «Seguir donde voy» no mueve a quien ya está frente a una pregunta, tampoco en una ronda mixta.
+    const aqui = !$('v-practica').hidden && !$('v-practica').classList.contains('using-fc') && pr.querySelector('.q[data-q]');
+    const enCedula = lugarActual();
+    if (aqui && (ced ? enCedula.replace(/-\d+$/, '') === ced : modo === 'responder' || enCedula)) { ponerLectura(modo === 'leer'); return; }
+    const id = ced ? primera(cedulas.get(ced)) : enCedula || $('seguir').querySelector('[data-try]')?.dataset.try;
     leyendo = false;
     if (id) abrir(id);
     else {
@@ -240,7 +275,7 @@
     if (!b) return;
     if (b.dataset.try) leyendo = false;
     if (b.dataset.gq) cuenta(b.dataset.gq, !!document.getElementById('q-' + b.dataset.gq)?.querySelector('[data-g][aria-pressed=true]'));
-    if (b.id === 'rst-y' || b.id === 'off-y') { hoy = null; poner(local, kHoy, null); pintar(); }
+    if (b.id === 'rst-y' || b.id === 'off-y') { hoy = null; poner(local, kHoy, null); if (b.id === 'off-y') poner(local, kGusto, null); if (S) { S.ids = []; anotar(); } pintar(); }
     if (b.dataset.bloque) {
       ponerLectura(b.dataset.bloque === 'leer');
       if (S?.fase === 'estudio') { S.modo = b.dataset.bloque; anotar(); pintar(); }
@@ -254,6 +289,12 @@
   setInterval(() => { if (corre()) pintar(); }, 500);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pintar(); });
   window.addEventListener('hashchange', () => { if (dialogo.open) dialogo.close(); });
+  if (S?.fase === 'espera' && ['estudio', 'descanso'].includes(S.tras)) anunciar();
+  if (S?.fase === 'estudio' && location.hash === '#practica') {
+    if (S.modo === 'flash') $('fc-tab').click();
+    else if (S.modo === 'leer') leyendo = true;
+  }
+  if (corre()) for (const tipo of ['pointerdown', 'keydown']) document.addEventListener(tipo, prepararSonido, { once: true });
   lectura();
   pintar();
 })();

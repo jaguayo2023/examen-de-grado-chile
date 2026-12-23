@@ -146,7 +146,7 @@
       const menu = document.querySelector('.menu');
       const limite = getComputedStyle(menu).position === 'fixed' ? menu.getBoundingClientRect().top : innerHeight;
       const top = el.getBoundingClientRect().top;
-      if (top > limite * .62) scrollBy({ top: top - limite * .34, behavior: quieto.matches ? 'instant' : 'smooth' });
+      if (top > limite * .62 || top < 8) scrollBy({ top: top - limite * .34, behavior: quieto.matches ? 'instant' : 'smooth' });
     });
   }
   const pr = document.getElementById('pr');

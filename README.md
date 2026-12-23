@@ -2,6 +2,8 @@
 
 Sitio gratuito para preparar el examen de grado de Derecho en Chile. Trae cédulas de **Derecho Procesal, Civil y Constitucional**, con 206 preguntas en tres niveles: básico, medio y difícil. Cada pregunta tiene una pista, una respuesta modelo y la norma que la respalda.
 
+**Sitio:** https://grado-chile.vercel.app
+
 Hecho por José Aguayo, de estudiante a estudiante.
 
 ## Versión 8 · Bloques de estudio y guardado activado

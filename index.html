@@ -160,7 +160,8 @@ try{if(!localStorage.getItem('grado-chile-v1')&&!localStorage.getItem('grado-chi
 <label class="mode"><input type="radio" name="mode" id="mode-ronda" value="ronda"><div><b>Ronda mixta</b><span>Preguntas sueltas de distintos temas, mezcladas, priorizando las que no sabías. <span class="row" style="margin-top:8px"><label for="rn">Cantidad</label> <select id="rn"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="0">Todas</option></select></span></span></div></label>
 </div></div>
 <div class="set"><h2>Tu progreso</h2>
-<label class="sw"><input type="checkbox" id="savep"><span><b>Guardar mi progreso en este navegador</b><br><span class="fine">Viene activado. Incluye las fechas de repaso de las flashcards y los días de práctica para calcular tu racha. Queda solo en este navegador y no se envía a nadie. Si lo apagas, se borra lo guardado y nada queda al cerrar la página.</span></span></label>
+<label class="sw"><input type="checkbox" id="savep"><span><b>Guardar mi progreso en este navegador</b><br><span class="fine"><span class="activo">Viene activado.</span> Incluye las fechas de repaso de las flashcards y los días de práctica para calcular tu racha. Queda solo en este navegador y no se envía a nadie. Si lo apagas, se borra lo guardado y nada queda al cerrar la página.</span></span></label>
+<p id="guardar-error" class="fine"></p>
 <div id="saveconf"></div>
 </div>
 <div class="set install">
@@ -182,7 +183,6 @@ try{if(!localStorage.getItem('grado-chile-v1')&&!localStorage.getItem('grado-chi
   <button type="button" id="fc-tab" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16 2 6l14-4 1 3M7 8h14v13H7zM11 12h6m-6 4h4"/></svg><span>Flashcards<span class="badge" data-pend hidden></span></span></button>
 </div>
 <p id="filtro" class="fine" hidden></p>
-<p id="aviso" class="sr-only" role="status"></p>
 <div id="fc-view" hidden>
   <div class="fc-top"><h1>Repaso rápido</h1><button type="button" class="ghost" id="fc-settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM16 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Configurar</button></div>
   <div id="fc-session"></div>
@@ -251,6 +251,7 @@ try{if(!localStorage.getItem('grado-chile-v1')&&!localStorage.getItem('grado-chi
     <button type="submit" class="btn" id="fc-submit">Comenzar ronda</button>
   </form>
 </dialog>
+<p id="aviso" class="sr-only" role="status"></p>
 <div id="aviso-fijo" role="status"></div>
 <dialog id="bloque" aria-labelledby="bloque-titulo">
   <div class="fc-top"><h2 id="bloque-titulo">Estudia por bloques</h2><button type="button" class="fc-x" aria-label="Cerrar" id="bloque-cerrar">×</button></div>
@@ -273,6 +274,7 @@ try{if(!localStorage.getItem('grado-chile-v1')&&!localStorage.getItem('grado-chi
       <p class="fine" id="bloque-descanso" aria-live="polite"></p>
     </fieldset>
     <label class="bloque-son"><input type="checkbox" id="bloque-sonido" checked>Avisar con un sonido</label>
+    <p id="bloque-vacio" class="fine" hidden>No hay preguntas con tus ajustes. <a href="#ajustes">Elige al menos un tema y un nivel</a>.</p>
     <button type="submit" class="btn">Comenzar bloque</button>
   </form>
   <div id="bloque-marcha" hidden>

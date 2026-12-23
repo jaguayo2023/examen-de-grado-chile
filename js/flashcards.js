@@ -427,10 +427,11 @@
     if(e.target.id==='savep' && $('savep').checked){remember=true;persist();keepRound();}
   });
   document.addEventListener('keydown',e=>{
-    if(flash && atras && !$('v-practica').hidden && !dialog.open && !context.open && !e.altKey && !e.repeat && e.key.toLowerCase()==='z' && !e.target.closest('input,select,textarea')) {
+    if(document.querySelector('dialog[open]')) return;
+    if(flash && atras && !$('v-practica').hidden && !e.altKey && !e.repeat && e.key.toLowerCase()==='z' && !e.target.closest('input,select,textarea')) {
       e.preventDefault();undo();return;
     }
-    if(!flash||$('v-practica').hidden||dialog.open||context.open||!round?.queue.length||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+    if(!flash||$('v-practica').hidden||!round?.queue.length||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
     if(e.code==='Space' && (!e.target.closest('a,button,input,select,textarea,summary')||e.target.closest('#fc-tab,[data-fc=flip]'))) {
       e.preventDefault();flip();
     } else if(flipped && /^[1-4]$/.test(e.key)) {

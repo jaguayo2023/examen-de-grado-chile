@@ -131,7 +131,8 @@ h1,h2,h3,h4{line-height:1.16}
 .focused #focus-mode[data-reloj]::after{content:"· " attr(data-reloj);font-variant-numeric:tabular-nums}
 #con-reloj{margin-left:20px}
 #aviso-fijo:empty{display:none}
-#aviso-fijo{position:fixed;z-index:20;top:12px;left:50%;translate:-50% 0;width:min(520px,calc(100vw - 24px));padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:10px 12px;background:var(--paper);border:1px solid var(--ink);border-radius:3px;box-shadow:0 14px 34px rgb(7 15 26/.2)}
+#aviso-fijo{position:fixed;z-index:20;top:12px;left:50%;translate:-50% 0;width:min(520px,calc(100vw - 24px));display:grid;gap:8px}
+.aviso{padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:10px 12px;background:var(--paper);border:1px solid var(--ink);border-radius:3px;box-shadow:0 14px 34px rgb(7 15 26/.2)}
 #aviso-fijo .row{grid-column:1/-1}#aviso-fijo .fc-x{width:44px;margin:-8px -10px 0 0;font:400 1.7rem/1 var(--sans)}
 #bloque .bloque-son{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}#bloque .bloque-son input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
 #bloque fieldset .fine{margin-top:8px}#bloque .fc-qty label{padding-inline:4px}
@@ -155,3 +156,22 @@ h1,h2,h3,h4{line-height:1.16}
 @media(min-width:721px) and (max-width:900px){.top{gap:12px}.brand{font-size:1.5rem}}
 @media(max-width:720px){#bloque h2{font-size:1.6rem}.intro .fc-tune{white-space:nowrap}#aviso-fijo .row>*{flex:1;font-size:.9rem}}
 @media(max-width:400px){:is(#tune,#con-reloj).fc-tune{font-size:.8rem;gap:5px}#con-reloj{margin-left:8px}}
+#aviso-fijo .aviso p{font-size:.95rem;line-height:1.45}#guardar-error:empty{display:none}#guardar-error{color:var(--no);margin-top:8px}
+.guia{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border-bottom:1px solid var(--line);min-height:48px}.guia .link{flex:none}
+.material{padding-top:4px}
+/* Letra chica: nada bajo 12 px */
+@media(max-width:720px){.menu a{font-size:.76rem}.fc-meta .lv,.fc-ratings small,.fc-counts,.fc-meter,.weekdays span,.scale,.months span{font-size:.76rem}
+/* Escribiendo, el aviso baja para no tapar la respuesta */
+#aviso-fijo.abajo{top:auto;bottom:calc(var(--bottom) + 8px)}
+.fc-topic button[data-fc=context],.fc-bar button[data-fc=hint]{min-height:44px;min-width:44px}.brand{min-height:44px}}
+@media(max-width:350px){.top{gap:8px}.brand{font-size:1.28rem}#reloj.activo{padding-inline:9px 11px;gap:5px}}
+/* Revisión independiente */
+#pr{overflow-anchor:none}
+.activo{display:inline}#savep:not(:checked)+span .activo{display:none}
+#reloj.pausa{background:none;color:var(--ink);border:1.5px dashed var(--ink)}[data-theme=dark] #reloj.pausa{color:var(--ink)}
+.grade.previa [aria-pressed=true]{background:none;color:var(--ink);border-style:dashed;border-color:var(--ink)}[data-theme=dark] .grade.previa [aria-pressed=true]{color:var(--ink)}
+.antes{margin-top:8px}.ev .mbar+.fine{margin:10px 0 12px}
+.q:not(:has(.ans))+.end .btn[data-next]{background:var(--paper);color:var(--ink);border-color:var(--edge)}
+.busca.cero~.main .ced{display:none}
+#tune .icon{display:block}
+@media(max-width:350px){#bloque .fc-qty{gap:6px}#bloque .fc-qty label{font-size:.82rem;padding-inline:2px}}
