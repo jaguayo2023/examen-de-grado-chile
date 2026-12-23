@@ -1,10 +1,10 @@
 # Accesibilidad
 
-Referencia: WCAG 2.2, nivel AA. Revisado el 23 de diciembre de 2026 en Chromium. **No es una certificación:** Axe detecta solo una parte de los problemas.
+Referencia: WCAG 2.2, nivel AA. Revisado el 23 de diciembre de 2026 en Chromium, versión 2.0.1. **No es una certificación:** Axe detecta solo una parte de los problemas.
 
 ## Verificado con pruebas automáticas
 
-- **Axe sin fallas** en 29 estados, incluidos diálogos, respuestas abiertas, errores y avisos. Cada uno en cinco modos: claro, oscuro, celular claro, celular oscuro y alto contraste.
+- **Axe sin fallas** en 33 estados, incluidos diálogos, respuestas abiertas, errores y avisos. Cada uno en cinco modos: claro, oscuro, celular claro, celular oscuro y alto contraste.
 - **Foco:** cada vista lleva el foco a su título o pregunta. La regresión «Progreso → Responder una pregunta → Tab» tiene su propia prueba.
 - **Teclado:** una cédula completa sin ratón. Los diálogos retienen el foco y lo devuelven al cerrar.
 - **Ancho:** sin desborde horizontal de 320 a 1920 px, en horizontal de celular y con el texto al 140 % en 320 px.

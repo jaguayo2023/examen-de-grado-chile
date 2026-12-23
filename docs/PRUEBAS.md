@@ -1,6 +1,6 @@
 # Resultados de las pruebas
 
-Generado con `pruebas/informe.cjs` el 23 de diciembre de 2026. Playwright con Chromium en Windows. **202 pasan y 0 fallan.**
+Generado con `pruebas/informe.cjs` el 23 de diciembre de 2026. Playwright con Chromium en Windows. **266 pasan, 0 fallan y 0 se omitieron.**
 
 Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que ejercitan una vista fallan también si hay errores de consola o archivos que no existen.
 
@@ -42,6 +42,56 @@ Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que
 | Los diálogos atrapan el foco y lo devuelven | Pasa |
 | 24. Con movimiento reducido nada se anima | Pasa |
 | Los enlaces internos llevan a vistas que existen y los externos son conocidos | Pasa |
+| Un aviso que aparece con un diálogo abierto sigue ahí al cerrarlo, y los siguientes también | Pasa |
+
+## Respaldos y recuperación
+
+En «Error en cada escritura» y «Desde cada escritura», la prueba repite la importación haciendo fallar una operación distinta cada vez, hasta cubrirlas todas.
+
+| Prueba | Resultado |
+| --- | --- |
+| Respaldo exclusivamente con una cédula favorita: la copia se crea y se restaura | Pasa |
+| Respaldo exclusivamente con pregunta favorita: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con plan de estudio: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con historial: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con simulacro: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con última cédula: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con ronda de flashcards: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con flashcards: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con actividad: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con ronda mixta: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con ajustes del temporizador: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con coincidencia sin marcar: la copia lo conserva entero | Pasa |
+| Respaldo exclusivamente con alcance elegido: la copia lo conserva entero | Pasa |
+| Lo exportado con una sola categoría se revisa sin descartes | Pasa |
+| Un respaldo legítimo sin actividad se acepta y se avisa que está vacío | Pasa |
+| Sin datos anteriores no se anuncia una copia | Pasa |
+| Error en cada escritura (falla una vez): lo guardado queda idéntico | Pasa |
+| Error en cada escritura (no guarda y no avisa): lo guardado queda idéntico | Pasa |
+| Desde cada escritura el espacio se acaba y tampoco se puede reponer: al recargar vuelve lo anterior | Pasa |
+| Desde cada escritura la importación se interrumpe: al recargar vuelve lo anterior | Pasa |
+| El caso reportado: falla la clave de flashcards y al recargar no se pierde nada | Pasa |
+| Cuota real agotada: no importa, lo dice y nada cambia | Pasa |
+| Si la recuperación también falla, se ve lo anterior, se avisa y no se pierde | Pasa |
+| Importación interrumpida: al volver se repone y se explica | Pasa |
+| Un diario ilegible o ajeno no borra ni agrega nada | Pasa |
+| Deshacer un borrado solo se anuncia si se comprobó, y se puede reintentar | Pasa |
+| Borrar funciona con el navegador lleno, y si no se puede, lo dice | Pasa |
+| Archivos que no sirven: cada caso tiene su explicación y no cambia nada | Pasa |
+| Respaldo recuperable en parte: dice qué queda fuera y no toca lo que no trae | Pasa |
+| Un simulacro importado sin sus tiempos ni notas no rompe la revisión | Pasa |
+| Progreso real de la 8.2.2: se abre completo sin cambiar sus claves | Pasa |
+| La copia de antes de la 2.0 se restaura con su historial y sin borrar favoritas ni plan | Pasa |
+| Progreso real de la 2.0.0: se abre idéntico | Pasa |
+| Respaldo real de la 2.0.0 (completo): se importa sin descartes | Pasa |
+| Respaldo real de la 2.0.0 (sin-actividad): se importa sin descartes | Pasa |
+| Respaldo real de la 2.0.0 (solo-cedula-favorita): se importa sin descartes | Pasa |
+| Combinar conserva lo de ambos lados | Pasa |
+| El banco conserva las 30 cédulas y 206 preguntas con sus identificadores | Pasa |
+| Con el guardado apagado: importar avisa y lo activa; si falla, sigue apagado | Pasa |
+| Con el guardado apagado, lo hecho en la visita entra en la copia previa | Pasa |
+| Activar el guardado con un error a mitad de camino no deja nada a medias | Pasa |
+| Lo que no se puede leer se aparta tal cual, no se borra | Pasa |
 
 ## Datos, versiones y uso sin conexión
 
@@ -55,16 +105,17 @@ Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que
 | Una actualización 2.x espera el permiso del estudiante y no borra datos | Pasa |
 | Volver a publicar la 8.2.2 reemplaza a la 2.0 al aceptar el aviso y conserva el progreso | Pasa |
 | Funciona con doble clic, sin servidor | Pasa |
+| De la 2.0.0 publicada a esta versión: el aviso actualiza y no cambia los datos | Pasa |
 
 ## Accesibilidad y pantallas
 
 | Prueba | Resultado |
 | --- | --- |
-| Axe, claro: 29 estados | Pasa |
-| Axe, oscuro: 29 estados | Pasa |
-| Axe, celular claro: 29 estados | Pasa |
-| Axe, celular oscuro: 29 estados | Pasa |
-| Axe, alto contraste: 29 estados | Pasa |
+| Axe, claro: 33 estados | Pasa |
+| Axe, oscuro: 33 estados | Pasa |
+| Axe, celular claro: 33 estados | Pasa |
+| Axe, celular oscuro: 33 estados | Pasa |
+| Axe, alto contraste: 33 estados | Pasa |
 | axe: primera visita y progreso sin datos | Pasa |
 | Sin desborde horizontal a 320 × 640 | Pasa |
 | Sin desborde horizontal a 360 × 740 | Pasa |

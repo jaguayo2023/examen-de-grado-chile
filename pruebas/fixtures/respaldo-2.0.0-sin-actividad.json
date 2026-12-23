@@ -1,0 +1,23 @@
+{
+ "app": "grado-chile",
+ "formato": 1,
+ "esquema": 2,
+ "version": "2.0.0",
+ "creado": "2026-12-10T18:00:00.131Z",
+ "datos": {
+  "progreso": {
+   "on": true,
+   "g": {},
+   "s": {},
+   "b": {},
+   "t": {}
+  },
+  "fichas": {},
+  "dias": {},
+  "favoritas": {
+   "q": [],
+   "c": []
+  },
+  "historial": []
+ }
+}

@@ -18,7 +18,7 @@ La tapa del código: lo que se estudia es siempre un volumen con el color de su 
 | Procesal, Civil y Constitucional | `#22406a`, `#345c4e` y `#6b4d22` | Las mismas tapas, con emblema claro |
 
 - El dorado `#d6b779` es adorno sobre fondo claro. Para texto se usa bronce, `#7a581c`.
-- El color de materia identifica; nunca indica resultado.
+- El color de materia identifica; nunca indica resultado. La tapa saturada se usa donde la materia es lo principal: biblioteca, lectura, práctica y fichas. En la portada va como filete, emblema y tinte leve.
 - «La sabía», «A medias» y «No la sabía» llevan ícono o texto. En las barras, «A medias» tiene además una trama, porque su color y el de «No la sabía» se confunden con daltonismo.
 - El calendario y las semanas usan una sola tinta, de clara a oscura.
 

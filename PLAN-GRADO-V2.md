@@ -64,9 +64,10 @@ La carpeta `grado chile etapa 3/` no se toca: es el respaldo de la versión vige
 
 Implementado y probado el 23-12-2026. Resultados en `docs/PRUEBAS.md`, `docs/ACCESIBILIDAD.md` y `docs/RENDIMIENTO.md`. Comparativas en `docs/capturas/`.
 
+La auditoría externa y su corrección, la 2.0.1, están en `docs/AUDITORIA-2.0.1.md`.
+
 Pendiente, porque requiere una decisión o equipos que no están disponibles:
 
-- Subir la rama y revisar la vista previa en Vercel.
 - Publicar en producción, solo con autorización expresa.
 - Probar en Safari, Firefox, teléfonos y lectores de pantalla reales.
 - Sincronización entre dispositivos e IA: necesitan servidor, consentimiento y presupuesto (`docs/SERVICIOS.md`).

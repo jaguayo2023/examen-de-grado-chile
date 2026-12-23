@@ -467,3 +467,11 @@ test('Los enlaces internos llevan a vistas que existen y los externos son conoci
   expect([...malos]).toEqual([]);
   expect([...ext].sort()).toEqual(['creativecommons.org', 'www.bcn.cl']);
 });
+test('Un aviso que aparece con un diálogo abierto sigue ahí al cerrarlo, y los siguientes también', async ({ page, sitio }) => {
+  await page.goto(sitio + '#biblioteca'); await page.click('#reloj');
+  await page.evaluate(() => GC.avisar('Primero')); await expect(page.locator('dialog .aviso')).toBeVisible();
+  await page.evaluate(() => GC.avisar('Otro', [], 'otro')); await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toHaveCount(0); await expect(page.locator('.aviso')).toHaveText(['Primero', 'Otro']);
+  await page.evaluate(() => GC.avisar('Después', [], 'tercero')); await expect(page.locator('.aviso')).toHaveCount(3);
+  await expect(page.locator('body')).not.toContainText('null');
+});

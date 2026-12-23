@@ -3,7 +3,7 @@
    Todos los módulos cuelgan de window.GC y son scripts clásicos: el sitio también abre con doble clic. */
 (() => {
   'use strict';
-  const GC = window.GC = { version: '2.0.0', vistas: {} };
+  const GC = window.GC = { version: '2.0.1', vistas: {} };
   const M = window.MATERIAS, A = window.AREAS, C = window.CEDULAS;
 
   // ---------- Banco ----------
@@ -126,8 +126,10 @@
     caja.querySelectorAll('.fila .boton').forEach((b, i) => { b.onclick = () => { quitar(); acc[i][1](); }; });
     // Con un diálogo abierto el aviso va dentro: detrás no se podría tocar ni se anunciaría.
     const d = document.querySelector('dialog[open]');
-    if (d) { d.append($('avisos')); d.addEventListener('close', () => document.body.append($('avisos')), { once: true }); }
-    $('avisos').append(caja);
+    // Se guarda la referencia: al cerrarse, el diálogo sale del documento antes de devolver los avisos.
+    const avisos = $('avisos');
+    if (d && avisos.parentNode !== d) { d.append(avisos); d.addEventListener('close', () => document.body.append(avisos), { once: true }); }
+    avisos.append(caja);
   };
   GC.cerrarAviso = tipo => document.querySelector('#avisos [data-tipo="' + tipo + '"]')?.remove();
 

@@ -49,7 +49,7 @@
 
   const cuando = r => r.due === GC.dia() ? 'Hoy' : r.due === GC.dia(new Date(), 1) ? 'Mañana' : GC.fechaCorta(r.due);
   function valoraciones(o) {
-    return NOTAS.map((t, i) => h`<button type="button" data-a="valorar" data-n="${i}" ${GC.pref.atajos ? h`aria-keyshortcuts="${i + 1}"` : ''}><b>${t}</b><small>${i ? cuando(schedule(E.fichas[o.id], i)) : R.seen.has(o.id) ? 'Otra ronda, hoy' : 'En esta ronda'}</small></button>`);
+    return NOTAS.map((t, i) => h`<button type="button" data-a="valorar" data-n="${i}" ${GC.pref.atajos ? h`aria-keyshortcuts="${i + 1}"` : ''}><b>${t}</b><small>${i ? cuando(schedule(E.fichas[o.id], i)) : R.seen.has(o.id) ? 'Más tarde' : 'Hoy'}</small></button>`);
   }
   const opciones = () => h`<form class="fichas-filtros" data-form="fichas"><label class="campo"><span>Repasar</span><select name="f-order">${Object.entries(ORDEN).map(([k, t]) => h`<option value="${k}" ${prefs.order === k ? GC.crudo('selected') : ''}>${t}</option>`)}</select></label>
 <label class="campo"><span>Materia</span><select name="f-subject"><option value="all">Todas</option>${[...GC.materias.values()].map(m => h`<option value="${m.id}" ${prefs.subject === m.id ? GC.crudo('selected') : ''}>${m.corto}</option>`)}</select></label>

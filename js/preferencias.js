@@ -94,7 +94,7 @@ ${tilde('atajos', 'Atajos de teclado', 'En flashcards: espacio gira, 1 a 4 valor
 <div class="fila"><button type="button" class="boton" data-a="exportar">Descargar mi progreso</button>
 <label class="boton suave archivo"><input type="file" id="importar" accept=".json,application/json" aria-describedby="error-importar"><span>Importar un archivo</span></label></div>
 <p id="error-importar" class="error" role="alert"></p>
-${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias.map(c => h`<li><span>${c.nombre}<span class="menor">${GC.fechaCompleta(new Date(c.creado))}, ${GC.hora(new Date(c.creado))}</span></span><button type="button" class="enlace" data-a="ver-copia" data-id="${c.id}">Revisar y restaurar</button></li>`)}</ul>` : ''}</section>
+${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias.map(c => h`<li><span>${c.nombre}<span class="menor">${c.creado ? GC.fechaCompleta(new Date(c.creado)) + ', ' + GC.hora(new Date(c.creado)) : 'Sin fecha'}</span></span><button type="button" class="enlace" data-a="ver-copia" data-id="${c.id}">Revisar y restaurar</button></li>`)}</ul>` : ''}</section>
 <section id="s-conexion" class="bloque"><h2>Estudiar sin conexión</h2>
 <p data-offline role="status">${GC.offline?.texto() || ''}</p>
 <div class="fila"><button type="button" class="boton suave" data-a="instalar" id="instalar" hidden>Instalar Grado Chile</button></div>
@@ -109,6 +109,7 @@ ${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias
       return true;
     }
   };
+  const recuperar = volver => volver() ? GC.decir('Progreso recuperado.') : GC.avisar('No se pudo recuperar el progreso: puede faltar espacio en este navegador. No cierres la página.', [['Intentar de nuevo', () => recuperar(volver)]], 'borrado');
   document.addEventListener('change', async e => {
     const t = e.target;
     if (t.name?.startsWith('p-')) {
@@ -128,7 +129,7 @@ ${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias
       if (!await GC.confirmar('¿Dejar de guardar?', 'Se borrará lo guardado en este navegador. Lo que hiciste en esta visita seguirá a la vista hasta que cierres la página.', 'Apagar y borrar')) return;
       const volver = A.apagar();
       if ($('guardado')) $('guardado').checked = false;
-      GC.avisar('Guardado apagado. Se borró lo guardado en este navegador.', [['Deshacer', () => { volver(); GC.decir('Progreso recuperado.'); }]], 'borrado');
+      GC.avisar(volver.hecho ? 'Guardado apagado. Se borró lo guardado en este navegador.' : 'Guardado apagado, pero este navegador no dejó borrar todo. Puedes hacerlo desde su configuración, en los datos del sitio.', [['Deshacer', () => recuperar(volver)]], 'borrado');
     }
     if (t.id === 'importar' && t.files[0]) {
       const texto = await t.files[0].text().catch(() => '');
@@ -139,10 +140,10 @@ ${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias
   accion('borrar-progreso', async () => {
     if (!await GC.confirmar('¿Borrar tu progreso?', 'Se borran tus marcas, porcentajes, flashcards programadas, favoritas, plan e historial. Si dudas, descarga antes un respaldo.', 'Borrar todo')) return;
     const volver = A.borrar();
-    GC.avisar('Progreso borrado.', [['Deshacer', () => { volver(); GC.decir('Progreso recuperado.'); }]], 'borrado');
+    GC.avisar(volver.hecho ? 'Progreso borrado.' : 'Este navegador no dejó borrar todo tu progreso. Inténtalo de nuevo.', [['Deshacer', () => recuperar(volver)]], 'borrado');
     GC.emitir('datos');
   });
-  accion('exportar', () => {
+  GC.descargarRespaldo = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(A.exportar(), null, 1)], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
@@ -150,25 +151,32 @@ ${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     GC.decir('Descarga iniciada.');
-  });
+  };
+  accion('exportar', () => GC.descargarRespaldo());
   accion('ver-copia', b => previa(A.copias().find(c => c.id === b.dataset.id)?.texto || ''));
   function previa(texto) {
     const r = A.revisar(texto), error = $('error-importar');
     if (error) error.textContent = r.error || '';
     if (r.error) return;
     const n = A.resumen(r.datos), a = A.resumen();
-    const filas = [['Preguntas marcadas', 'marcadas'], ['Marcadas «La sabía»', 'sabidas'], ['Flashcards programadas', 'fichas'], ['Días de estudio', 'dias'], ['Favoritas', 'favoritas']];
+    const filas = [['Preguntas marcadas', 'marcadas'], ['Marcadas «La sabía»', 'sabidas'], ['Flashcards programadas', 'fichas'], ['Días de estudio', 'dias'], ['Favoritas', 'favoritas'], ['Respuestas en el historial', 'historial'], ['Rondas y simulacros en curso', 'curso'], ['Plan de estudio', 'plan']];
+    const conserva = r.faltan.length;
     const d = GC.dialogo({ titulo: 'Revisa antes de importar', cuerpo: h`<p>${r.creado ? 'Respaldo del ' + GC.fechaCompleta(new Date(r.creado)) + ' a las ' + GC.hora(new Date(r.creado)) + '.' : 'El respaldo no indica su fecha.'}</p>
+${r.vacio ? h`<p class="franja" id="importar-vacio">Es un respaldo válido, pero no tiene actividad de estudio.</p>` : ''}
+${r.descartes.length ? h`<div class="franja" id="importar-descartes"><p><b>El archivo no se puede usar completo.</b> Queda fuera:</p><ul>${r.descartes.map(t => h`<li>${t}</li>`)}</ul></div>` : ''}
 <table class="tabla"><thead><tr><th scope="col">Datos</th><th scope="col">En el archivo</th><th scope="col">Ahora aquí</th></tr></thead><tbody>${filas.map(([t, k]) => h`<tr><th scope="row">${t}</th><td>${n[k]}</td><td>${a[k]}</td></tr>`)}</tbody></table>
 <fieldset class="ajuste"><legend>¿Qué hacemos con lo que tienes aquí?</legend>
 <label class="casilla"><input type="radio" name="modo-importar" value="combinar" checked><span><b>Combinar</b><span class="menor">Junta ambos. Si una pregunta está en los dos, queda la marca más reciente.</span></span></label>
-<label class="casilla"><input type="radio" name="modo-importar" value="reemplazar"><span><b>Reemplazar</b><span class="menor">Deja solo lo del archivo. Lo de ahora queda como copia en este navegador.</span></span></label></fieldset>
+<label class="casilla"><input type="radio" name="modo-importar" value="reemplazar"><span><b>Reemplazar</b><span class="menor">${conserva ? 'Deja lo del archivo. Lo que el archivo no trae se conserva como está aquí.' : 'Deja solo lo del archivo.'} ${A.hayDatos() ? 'Antes guardamos una copia de lo de ahora; si no se puede, no importamos nada.' : ''}</span></span></label></fieldset>
+${GC.E.progreso.on ? '' : h`<p>Tienes el guardado apagado. Al importar se vuelve a activar.</p>`}
 <div class="fila"><button type="button" class="boton" id="importar-si">Importar</button><button type="button" class="boton suave" id="importar-no">Cancelar</button></div>` });
     d.querySelector('#importar-no').onclick = () => d.close();
     d.querySelector('#importar-si').onclick = () => {
-      const ok = A.importar(r.datos, d.querySelector('[name=modo-importar]:checked').value);
+      const { estado, copia } = A.importar(r, d.querySelector('[name=modo-importar]:checked').value);
       d.close();
-      GC.avisar(ok ? 'Progreso importado. Dejamos una copia de lo que tenías en Preferencias.' : 'No se pudo importar: este navegador no tiene espacio o no permite guardar. Tu progreso sigue igual.', [], 'importar');
+      if (estado === 'hecho') GC.avisar('Progreso importado. ' + (copia ? 'Lo que tenías quedó como copia en Preferencias.' : 'Aquí no había datos anteriores que copiar.'), [], 'importar');
+      else if (estado === 'intacto') GC.avisar('No se pudo importar: puede faltar espacio o este navegador no permite guardar. Comprobamos que lo guardado sigue como antes.', [], 'importar');
+      else GC.avisar('La importación falló y no pudimos comprobar que lo guardado quedara completo. Lo que ves en pantalla es tu progreso anterior: descárgalo antes de cerrar. Al volver a abrir la página intentaremos recuperarlo.', [['Descargar respaldo', () => GC.descargarRespaldo()]], 'importar');
     };
   }
   GC.al('datos', () => { if (location.hash.startsWith('#preferencias')) GC.vistas.preferencias.dibujar($('vista')); });

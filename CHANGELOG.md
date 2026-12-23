@@ -1,5 +1,24 @@
 # Cambios
 
+## 2.0.1 · 23 de diciembre de 2026
+
+Corrige el guardado y los respaldos. El detalle está en `docs/AUDITORIA-2.0.1.md`.
+
+**Corregido**
+
+- Importar ya no puede dejar el progreso a medias: se aplica completo o queda como estaba, incluso si la página se cierra en medio.
+- La copia previa incluye todo: cédulas favoritas, plan, historial, simulacros, rondas y ajustes. Solo se anuncia si se comprobó.
+- Los archivos incompletos, dañados o de otra versión se rechazan con su motivo. Si solo sirve una parte, se muestra qué queda fuera.
+- «Deshacer», borrar y activar el guardado comprueban el resultado antes de anunciarlo.
+- Lo que no se alcanza a guardar se reintenta, y los datos ilegibles se apartan sin borrarlos.
+- Los avisos ya no desaparecen al cerrar un diálogo.
+- Restaurar la copia anterior a la 2.0 conserva el historial, las favoritas y el plan.
+
+**Mejor**
+
+- Tarjetas de materias más livianas en la portada.
+- Índice de cédulas, flashcards y simulacro más ordenados en celular.
+
 ## 2.0.0 · 23 de diciembre de 2026
 
 Rediseño completo de la interfaz. El banco de preguntas, la pauta de repaso y el progreso guardado no cambian.

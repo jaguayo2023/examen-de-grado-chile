@@ -21,14 +21,16 @@
 .promesa { margin-top: 26px; font-weight: 500 }
 .portada-arte { pointer-events: none }
 .portada-arte img { display: block; width: 100%; height: auto; margin-bottom: -2px }
-.puertas-franja { background: var(--banda); border-block: 1px solid var(--linea) }
+.puertas-franja { border-block: 1px solid var(--linea) }
 .puertas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-block: 24px }
-.puerta { --lado: 40px; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; padding: 20px 22px; align-content: start; background: var(--tapa); color: var(--crema); text-decoration: none; border-radius: var(--radio); outline: 1px solid #d6b77980; outline-offset: -7px; transition: outline-offset var(--d-normal) var(--curva) }
+/* La Justicia manda en la portada: la materia se reconoce por el filete, el emblema y un tinte leve. */
+.puerta { --lado: 40px; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; padding: 20px 22px; align-content: start; background: color-mix(in srgb, var(--tapa) 7%, var(--hoja)); color: var(--tinta-1); text-decoration: none; border-top: 4px solid var(--tapa); border-radius: var(--radio); transition: background-color var(--d-toque) }
+:root[data-theme=dark] .puerta { background: color-mix(in srgb, var(--tapa) 30%, var(--hoja)); border-top-color: var(--tinta) }
 .puerta:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px }
-.puerta::before { content: ""; grid-row: 1 / 3; align-self: center; width: var(--lado); aspect-ratio: 1; background: var(--oro-tapa); -webkit-mask: var(--emblema) center/contain no-repeat; mask: var(--emblema) center/contain no-repeat }
-.puerta b { font: 400 1.6rem/1.15 var(--imprenta); align-self: end }
+.puerta::before { content: ""; grid-row: 1 / 3; align-self: center; width: var(--lado); aspect-ratio: 1; background: var(--tinta); -webkit-mask: var(--emblema) center/contain no-repeat; mask: var(--emblema) center/contain no-repeat }
+.puerta b { font: 400 1.6rem/1.15 var(--imprenta); align-self: end; color: var(--tinta) }
 .puerta span { font-size: var(--t-menor) }
-.puerta small { grid-column: 2; margin-top: 8px; font-size: var(--t-menor); line-height: 1.45; color: #efe7d5 }
+.puerta small { grid-column: 2; margin-top: 8px; font-size: var(--t-menor); line-height: 1.45; color: var(--tinta-2) }
 .portada-como { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 96px); padding-block: clamp(48px, 7vw, 92px); align-items: start }
 .pasos-como { counter-reset: p; margin-top: 26px }
 .pasos-como li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; padding-block: 16px; border-top: 1px solid var(--linea) }
@@ -53,7 +55,7 @@ main:has(#cubierta:not([hidden])) + .pie { margin-top: 0 }
 .escritorio { padding-top: clamp(20px, 3vw, 40px) }
 .escritorio-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; border-bottom: 1px solid var(--linea) }
 .escritorio-cab > div:first-child { padding-block: 24px 30px; max-width: 34rem }
-.escritorio-cab .escena { flex: 0 1 330px; margin-bottom: -1px }
+.escritorio-cab .escena { flex: 0 1 380px; margin-bottom: -1px }
 .escritorio-cuerpo { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 68px); padding-top: 34px; align-items: start }
 .volumen { display: flex; flex-direction: column; gap: 14px; min-height: 380px; padding: clamp(28px, 3.4vw, 46px); border-radius: var(--radio); outline: 1px solid #d6b77990; outline-offset: -11px }
 .volumen h2 { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.6rem); line-height: 1.12 }
@@ -94,7 +96,7 @@ main:has(#cubierta:not([hidden])) + .pie { margin-top: 0 }
 .indice-abre .flecha { margin-left: auto; transition: transform var(--d-normal) var(--curva) }
 .indice-abre[aria-expanded=true] .flecha { transform: rotate(180deg) }
 #indice-cuerpo { display: flex; flex-direction: column; min-height: 0; gap: 14px; padding-top: 8px }
-#indice-lista { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 8px 12px 4px }
+#indice-lista { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 8px 32px 4px; -webkit-mask: linear-gradient(#000 calc(100% - 36px), transparent); mask: linear-gradient(#000 calc(100% - 36px), transparent) }
 .arbol + .arbol { margin-top: 26px }
 .arbol h3 { font-size: 1.1875rem }
 .arbol-tema { margin: 14px 0 2px; font-size: var(--t-menor); font-weight: 600; color: var(--tinta-2) }
@@ -337,7 +339,7 @@ body:not(.enfocada) .enfoque-reloj { display: none }
 .copias li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; padding-block: 8px; border-top: 1px solid var(--linea) } .copias .menor { display: block }
 
 @keyframes llenar { from { transform: scaleX(0) } }
-@media (hover: hover) { .puerta:hover { outline-offset: -4px } .puerta:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em } .arbol a:hover { background: var(--banda) } .notas button:hover { border-color: var(--k); background: var(--kf) } .valores button:hover { background: var(--velo) } .concentra:hover, .indice-abre:hover { color: var(--bronce) } .dia:is(button):hover { box-shadow: inset 0 0 0 1px var(--tinta-1) } }
+@media (hover: hover) { .puerta:hover { background: color-mix(in srgb, var(--tapa) 13%, var(--hoja)) } :root[data-theme=dark] .puerta:hover { background: color-mix(in srgb, var(--tapa) 48%, var(--hoja)) } .puerta:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em } .arbol a:hover { background: var(--banda) } .notas button:hover { border-color: var(--k); background: var(--kf) } .valores button:hover { background: var(--velo) } .concentra:hover, .indice-abre:hover { color: var(--bronce) } .dia:is(button):hover { box-shadow: inset 0 0 0 1px var(--tinta-1) } }
 
 /* ---------- Pantallas medianas y chicas ---------- */
 @media (max-width: 1000px) {
@@ -385,3 +387,6 @@ body:not(.enfocada) .enfoque-reloj { display: none }
 :root[style*="font-size"] .fichas-filtros { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)) }
 :root[style*="font-size"] .notas { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)) }
 @media (max-width: 760px) { :root[style*="font-size"] .valores { grid-template-columns: 1fr 1fr } }
+.arbol a > :last-child:not(:first-child) { flex: none; font-variant-numeric: tabular-nums }
+.ronda-avance .boton:disabled { visibility: hidden }
+@media (max-width: 480px) { [data-form=comision] .segmento { display: grid; grid-template-columns: repeat(6, 1fr) } [data-form=comision] .segmento label { grid-column: span 2 } [data-form=comision] .segmento label:nth-child(n+4) { grid-column: span 3 } }

@@ -97,6 +97,12 @@
   }
   if (document.readyState === 'complete') registrar(); else window.addEventListener('load', registrar, { once: true });
 
+  // ---------- Si un cambio en los datos quedó a medias ----------
+  const respaldo = [['Descargar respaldo', () => GC.descargarRespaldo()]];
+  if (GC.almacen.arranque === 'recuperado') GC.avisar('Un cambio en tus datos guardados quedó a medias. Lo deshicimos y comprobamos que todo quedó como estaba antes.', [], 'recuperar');
+  if (GC.almacen.arranque === 'pendiente') GC.avisar('Un cambio en tus datos guardados quedó a medias y este navegador no nos deja terminar de deshacerlo. Aquí ves lo que tenías antes: descárgalo y libera espacio.', respaldo, 'recuperar');
+  if (GC.almacen.ilegibles.length) GC.avisar('Una parte de lo guardado no se pudo leer: ' + GC.lista.format(GC.almacen.ilegibles).toLowerCase() + '. La apartamos sin borrarla y puedes seguir estudiando.', [], 'ilegible');
+
   GC.navegar();
   // En la primera carga no se mueve el foco, salvo que la dirección apunte a una parte de la página.
   if (GC.ruta.partes[1] && GC.ruta.vista === 'biblioteca' || GC.ruta.partes[0] && GC.ruta.vista === 'preferencias') actual.alEntrar?.(vista, GC.ruta.partes);

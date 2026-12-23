@@ -26,6 +26,8 @@ Las de la versión 2 son nuevas, así que la 8 las ignora:
 | `grado-chile-esquema` | Versión de los datos: `{ v: 2 }` |
 | `grado-chile-copia-v1` | Copia textual de lo que había antes de migrar |
 | `grado-chile-copia-previa` | Copia de lo que había antes de la última importación |
+| `grado-chile-transaccion` | Diario de un cambio en curso. Normalmente no existe |
+| `grado-chile-ilegible` | Textos dañados, apartados tal como estaban |
 
 En `sessionStorage` quedan los borradores y el bloque en marcha. Se borran al cerrar la pestaña.
 
@@ -43,7 +45,17 @@ No cambia las claves antiguas y repetirla no tiene efecto.
 
 ## Respaldos
 
-El archivo es un JSON con `app`, `formato`, `esquema`, `version`, `creado` y `datos`. Al importar se revisa cada campo, se descarta lo que no corresponde al banco y se muestra una vista previa. **Combinar** conserva la respuesta más reciente de cada pregunta; **Reemplazar** deja solo lo del archivo. Antes se guarda una copia de lo actual.
+El archivo es un JSON con `app`, `formato`, `esquema`, `version`, `creado` y `datos`. Las preferencias de lectura y el tema no van en el respaldo: son de cada dispositivo.
+
+`revisar()` no escribe nada. Rechaza el archivo con un motivo (`vacio`, `ilegible`, `danado`, `ajeno`, `incompleto`, `tipos`, `incompatible` o `grande`) o entrega lo que sirve y una lista de lo descartado. Un respaldo completo sin actividad es válido y se avisa que está vacío.
+
+**Combinar** conserva la respuesta más reciente de cada pregunta. **Reemplazar** deja lo del archivo; las partes que el archivo no trae, o trae dañadas, se conservan como están. Antes se guarda una copia de lo actual: si no se puede, no se importa.
+
+## Cambios todo o nada
+
+Importar, activar el guardado, deshacer un borrado y revertir la migración usan `transaccion()`: anota lo anterior en un diario, escribe, relee, comprueba y borra el diario. Si algo falla repone lo anterior, y si la página se cierra a la mitad lo repone al abrir. Devuelve `hecho`, `intacto` o `dudoso`; este último significa que no se pudo comprobar, y hay que decirlo así.
+
+Mientras queda una recuperación pendiente, la página muestra lo anterior y no guarda nada encima.
 
 ## Si cambias el formato
 

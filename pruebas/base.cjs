@@ -1,6 +1,8 @@
 const base = require('@playwright/test'), { AxeBuilder } = require('@axe-core/playwright'), path = require('path');
 const { servir } = require('./servidor.cjs');
-const RAIZ = path.join(__dirname, '..'), V8 = path.join(__dirname, 'resultados', 'v8');
+// GC_RAIZ permite correr las pruebas contra otra versión extraída, para confirmar que detectan sus errores.
+const RAIZ = process.env.GC_RAIZ ? path.resolve(process.env.GC_RAIZ) : path.join(__dirname, '..'), V8 = path.join(__dirname, 'resultados', 'v8'), V200 = path.join(__dirname, 'resultados', 'v200');
+const fs = require('fs'), hay = d => fs.existsSync(path.join(d, 'index.html')), VERSION = /VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8'))[1];
 // Datos sintéticos con el formato exacto de la versión 8. Nunca se usa un progreso real.
 function datosV8(ahora = Date.now()) {
   const dia = n => { const d = new Date(ahora + n * 864e5); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
@@ -29,4 +31,4 @@ const test = base.test.extend({
   }
 });
 const axe = async page => (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()).violations.map(v => v.id + ': ' + v.nodes.slice(0, 4).map(n => n.target + ' ' + (n.any[0]?.message || '')).join(' | '));
-module.exports = { test, expect: base.expect, datosV8, sembrar, leer, axe, servir, RAIZ, V8 };
+module.exports = { test, expect: base.expect, datosV8, sembrar, leer, axe, servir, RAIZ, V8, V200, hay, VERSION };

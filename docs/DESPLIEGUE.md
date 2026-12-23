@@ -20,7 +20,7 @@ La vista previa vive en otro dominio y parte sin progreso guardado. Es lo espera
 
 ## Producción
 
-Fusionar la rama en `main` publica la versión. Los estudiantes que ya usan la 8.2.2 pasan a la 2.0 al recargar, con su progreso.
+Fusionar la rama en `main` publica la versión. Los estudiantes que ya usan la 8.2.2 pasan a la 2 al recargar, con su progreso.
 
 ## Volver atrás
 

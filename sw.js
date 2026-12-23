@@ -1,7 +1,7 @@
 /* Grado Chile · CC BY-NC 4.0. Al publicar cualquier cambio, subir VERSION (también en js/nucleo.js).
    Cada versión se guarda completa y se sirve completa: nunca se mezclan archivos de dos versiones.
    El progreso está en localStorage y este archivo no lo toca. */
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const scope = self.registration.scope;
 const prefix = 'grado-chile:' + scope + ':';
 const cacheName = prefix + 'v' + VERSION;

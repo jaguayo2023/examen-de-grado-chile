@@ -1,0 +1,45 @@
+{
+ "huellas": {
+  "js/datos.js": "5d904844144a32eb6c1b5645eaa7f2d0bd15ec29634f465377f5acf3a1968389",
+  "js/repaso.js": "c22d3f98dc1921a87b62e4fd8d79b1b9f0bb2ea4ca0bba051ed9311bd8478416"
+ },
+ "cedulas": {
+  "jurisdiccion": 8,
+  "competencia": 7,
+  "absoluta": 6,
+  "tribunales": 6,
+  "bases": 7,
+  "implicancias": 5,
+  "demanda": 7,
+  "excepciones": 6,
+  "prueba": 8,
+  "resoluciones": 7,
+  "cautelares": 6,
+  "incidentes": 6,
+  "recursos": 7,
+  "ejecutivo": 5,
+  "ajconcepto": 5,
+  "requisitos": 8,
+  "capacidad": 6,
+  "nulidad": 8,
+  "oblclas": 7,
+  "oblefectos": 8,
+  "extincion": 7,
+  "bienesclas": 6,
+  "bienesmodos": 8,
+  "basesinst": 7,
+  "nacionalidad": 7,
+  "derechos": 9,
+  "acciones": 7,
+  "tc": 6,
+  "ley": 8,
+  "gobierno": 8
+ },
+ "dicho": "función pública de los tribunales para conocer, resolver conflictos y hacer ejecutar lo juzgado, artículo 76",
+ "coincidencia": {
+  "jurisdiccion-0": 74,
+  "jurisdiccion-2": 19,
+  "demanda-0": 21,
+  "prueba-0": 18
+ }
+}

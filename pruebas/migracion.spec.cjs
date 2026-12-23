@@ -1,10 +1,12 @@
-const { test, expect, datosV8, sembrar, leer, servir, RAIZ, V8 } = require('./base.cjs'), base = require('@playwright/test'), fs = require('fs'), path = require('path'), http = require('http');
+const { test, expect, datosV8, sembrar, leer, servir, RAIZ, V8, V200, hay, VERSION } = require('./base.cjs'), base = require('@playwright/test'), fs = require('fs'), path = require('path'), http = require('http');
 const VIEJAS = ['grado-chile-v1', 'grado-chile-flashcards-v1', 'grado-chile-actividad-v1', 'grado-chile-sesion-v1'];
 
 test('El banco y la pauta de repaso son idénticos a la 8.2.2', () => {
+  base.test.skip(!hay(V8), 'Requiere el historial de git');
   for (const f of ['js/datos.js', 'js/repaso.js']) { const n = d => fs.readFileSync(path.join(d, f), 'utf8').replace(/\r\n/g, '\n'); expect(n(RAIZ)).toBe(n(V8)); }
 });
 test('La coincidencia de conceptos da los mismos resultados que la 8.2.2', async ({ page, sitio }) => {
+  base.test.skip(!hay(V8), 'Requiere el historial de git');
   await page.goto(sitio);
   const v8 = await servir(V8), p2 = await page.context().newPage();
   await p2.goto('http://127.0.0.1:' + v8.puerto + '/#practica');
@@ -40,6 +42,7 @@ test('Datos dañados no rompen la página ni se propagan', async ({ page, sitio 
 
 // Mismo origen que cambia de versión, como al publicar en Vercel. Con service worker real.
 base.test('21. De la 8.2.2 a la 2.0 y de vuelta: progreso intacto, sin conexión y sin mezclar versiones', async ({ browser }) => {
+  base.test.skip(!hay(V8), 'Requiere el historial de git');
   let raiz = V8;
   const srv = http.createServer((q, r) => { let f = path.join(raiz, decodeURIComponent(q.url.split('?')[0])); if (q.url.split('?')[0].endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } const t = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' }[path.extname(f)] || 'application/octet-stream'; r.writeHead(200, { 'Content-Type': t, 'Cache-Control': 'no-cache' }); r.end(fs.readFileSync(f)); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
@@ -50,7 +53,7 @@ base.test('21. De la 8.2.2 a la 2.0 y de vuelta: progreso intacto, sin conexión
   raiz = RAIZ;
   await p.reload();
   await expect(p.locator('h1:visible')).toHaveText('Continuemos donde quedaste.');
-  await expect.poll(cachés, { timeout: 15000 }).toEqual(['v2.0.0']);
+  await expect.poll(cachés, { timeout: 15000 }).toEqual(['v' + VERSION]);
   expect(await leer(p, 'grado-chile-flashcards-v1')).toEqual(d['grado-chile-flashcards-v1']);
   await c.setOffline(true); srv.closeAllConnections();
   const errores = []; p.on('pageerror', e => errores.push(e.message));
@@ -69,21 +72,22 @@ base.test('21. De la 8.2.2 a la 2.0 y de vuelta: progreso intacto, sin conexión
   await c.close(); srv.close();
 });
 base.test('Una actualización 2.x espera el permiso del estudiante y no borra datos', async ({ browser }) => {
-  let v = '2.0.0';
-  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; let f = path.join(RAIZ, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } let b = fs.readFileSync(f); if (/sw\.js$|nucleo\.js$/.test(u)) b = b.toString().replace("'2.0.0'", "'" + v + "'"); r.writeHead(200, { 'Content-Type': { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' }[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); r.end(b); });
+  let v = VERSION;
+  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; let f = path.join(RAIZ, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } let b = fs.readFileSync(f); if (/sw\.js$|nucleo\.js$/.test(u)) b = b.toString().replace("'" + VERSION + "'", "'" + v + "'"); r.writeHead(200, { 'Content-Type': { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' }[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); r.end(b); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
   const url = 'http://127.0.0.1:' + srv.address().port + '/', c = await browser.newContext(), p = await c.newPage(), { expect } = base;
   await sembrar(p); await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload();
-  v = '2.0.1';
+  v = '9.9.9';
   await p.reload();
   await expect(p.locator('.aviso')).toContainText('Hay una versión nueva', { timeout: 15000 });
-  expect(await p.evaluate(() => GC.version)).toBe('2.0.0');
+  expect(await p.evaluate(() => GC.version)).toBe(VERSION);
   await p.click('.aviso .boton');
-  await expect.poll(() => p.evaluate(() => window.GC?.version).catch(() => ''), { timeout: 10000 }).toBe('2.0.1');
+  await expect.poll(() => p.evaluate(() => window.GC?.version).catch(() => ''), { timeout: 10000 }).toBe('9.9.9');
   expect(Object.keys((await leer(p, 'grado-chile-v1')).g).length).toBe(10);
   await c.close(); srv.close();
 });
 base.test('Volver a publicar la 8.2.2 reemplaza a la 2.0 al aceptar el aviso y conserva el progreso', async ({ browser }) => {
+  base.test.skip(!hay(V8), 'Requiere el historial de git');
   let raiz = RAIZ;
   const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = path.join(raiz, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' }[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); r.end(fs.readFileSync(f)); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
@@ -106,4 +110,18 @@ base.test('Funciona con doble clic, sin servidor', async ({ page }) => {
   await page.locator('#cubierta .boton').first().click();
   await base.expect(page.locator('#pregunta')).toBeFocused();
   base.expect(e).toEqual([]);
+});
+base.test('De la 2.0.0 publicada a esta versión: el aviso actualiza y no cambia los datos', async ({ browser }) => {
+  base.test.skip(!hay(V200), 'Requiere el historial de git');
+  let raiz = V200;
+  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0], f = path.join(raiz, u.endsWith('/') ? u + 'index.html' : u); if (!fs.existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' }[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); r.end(fs.readFileSync(f)); });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+  const url = 'http://127.0.0.1:' + srv.address().port + '/', c = await browser.newContext(), p = await c.newPage(), { expect } = base, L2 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/localstorage-2.0.0.json')));
+  await p.addInitScript(d => { if (!localStorage.getItem('grado-chile-esquema')) for (const k in d) localStorage.setItem(k, d[k]); }, L2);
+  await p.goto(url); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); expect(await p.evaluate(() => GC.version)).toBe('2.0.0');
+  raiz = RAIZ; await p.reload();
+  await p.locator('.aviso .boton').click({ timeout: 15000 });
+  await expect.poll(() => p.evaluate(() => window.GC?.version).catch(() => ''), { timeout: 10000 }).toBe(VERSION);
+  for (const k in L2) expect(await p.evaluate(k => localStorage.getItem(k), k), k).toBe(L2[k]);
+  await c.close(); srv.close();
 });

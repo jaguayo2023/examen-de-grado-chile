@@ -1,6 +1,7 @@
 const { test, expect, sembrar, axe } = require('./base.cjs');
 // Cada estado: [nombre, ruta, pasos]
 const ver = '[data-a=ver]', cmp = async p => { await p.fill('#respuesta', 'función pública, artículo 76'); await p.click('[data-a=comparar]'); await p.click('.notas [data-g="1"]'); };
+const subir = (p, datos) => p.setInputFiles('#importar', { name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'grado-chile', formato: 1, esquema: 2, creado: '2026-12-01T12:00:00Z', datos })) });
 const ESTADOS = [
   ['portada', 'portada', async p => { await p.click('[data-a=demo-ver]'); await p.locator('.dudas summary').first().click(); }], ['escritorio', 'inicio'], ['biblioteca', 'biblioteca'], ['resultados', 'biblioteca?q=nulidad'], ['sin resultados', 'biblioteca?q=zzz'], ['lectura', 'biblioteca/nulidad', p => p.click('.sumario summary')], ['respuestas ocultas', 'biblioteca/tc', p => p.click('[data-a=tapar]')],
   ['practicar', 'practica'], ['cédula', 'practica/jurisdiccion/1', p => p.click('[data-a=pista]')], ['cédula comparada', 'practica/jurisdiccion/1', cmp], ['error al comparar', 'practica/jurisdiccion/2', p => p.click('[data-a=comparar]')],
@@ -12,7 +13,9 @@ const ESTADOS = [
   ['comisión', 'comision'], ['sala', 'comision', p => p.click('[type=submit]')], ['revisión', 'comision', async p => { await p.click('[type=submit]'); await p.click('[data-a=sala-sigue]'); await p.click('[data-a=sala-fin]'); await p.click('dialog [data-v=si]'); await p.locator('.revision-sala [data-g="0"]').first().click(); }],
   ['plan vacío', 'plan'], ['plan', 'plan', async p => { await p.fill('[name=examen]', await p.evaluate(() => GC.dia(new Date(), 40))); await p.click('[type=submit]'); await p.locator('.mover summary').first().click(); await p.click('#plan-editar summary'); }],
   ['preferencias', 'preferencias'], ['temporizador', 'biblioteca', p => p.click('#reloj')], ['temporizador en marcha', 'biblioteca', async p => { await p.click('#reloj'); await p.click('#bloque-form [type=submit]'); await p.click('#reloj'); }],
-  ['importar', 'preferencias', async p => { await p.click('[data-a=ver-copia]'); }], ['aviso', 'preferencias', async p => { await p.click('[data-a=borrar-progreso]'); await p.click('dialog [data-v=si]'); }]
+  ['importar', 'preferencias', async p => { await p.click('[data-a=ver-copia]'); }], ['importar sin actividad', 'preferencias', p => subir(p, { progreso: { on: true, g: {}, s: {}, b: {}, t: {} }, fichas: {}, dias: {}, favoritas: { q: [], c: [] }, historial: [] })], ['importar con descartes', 'preferencias', p => subir(p, { progreso: { on: true, g: { 'tc-0': 2, 'x-1': 1 } }, plan: { mal: 1 } })],
+  ['archivo que no sirve', 'preferencias', p => subir(p, {})], ['recuperación pendiente', 'progreso', async p => { await p.evaluate(() => localStorage.setItem('grado-chile-transaccion', JSON.stringify({ v: 1, antes: { 'grado-chile-v1': localStorage.getItem('grado-chile-v1') } }))); await p.reload(); await p.locator('.aviso').waitFor(); }],
+  ['aviso', 'preferencias', async p => { await p.click('[data-a=borrar-progreso]'); await p.click('dialog [data-v=si]'); }]
 ];
 const MODOS = [['claro', 1280, 'light', {}], ['oscuro', 1280, 'dark', {}], ['celular claro', 375, 'light', {}], ['celular oscuro', 320, 'dark', {}], ['alto contraste', 1024, 'light', { contraste: true }]];
 for (const [modo, w, tema, pref] of MODOS) for (const [n, ruta, pasos] of ESTADOS) test(`axe, ${modo}: ${n}`, async ({ page, sitio }) => {
