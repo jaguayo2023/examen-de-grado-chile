@@ -30,7 +30,7 @@ test('Otro sitio no puede meter la página en un marco', async ({ browser, sitio
   const page = await (await browser.newContext()).newPage();
   await page.goto(sitio + 'robots.txt'); await page.goto('about:blank');
   await page.setContent(`<iframe src="${sitio}"></iframe>`); await page.waitForTimeout(500);
-  expect(await page.frames()[1]?.locator('h1').count().catch(() => 0) || 0).toBe(0);
+  expect(await page.frames()[1]?.locator('#contenido').count().catch(() => 0) || 0).toBe(0);
   await page.context().close();
 });
 test('Un respaldo con código no ejecuta nada ni rompe las vistas', async ({ page, sitio }) => {

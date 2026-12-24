@@ -6,10 +6,20 @@ test('1. Primera visita: portada sin datos ficticios', async ({ page, sitio }) =
   await expect(page.locator('h1:visible')).toHaveText(/Sabes más de\s*lo que recuerdas\./);
   await expect(page.locator('.puerta')).toHaveCount(3);
   await expect(page.locator('.puerta').first()).toContainText('14 cédulas y 91 preguntas');
+  await expect(page.locator('.puerta small')).toHaveText(['Orgánico, Juicio ordinario, Recursos y Ejecutivo y sumario', 'Acto jurídico, Obligaciones y Bienes', 'Bases, nacionalidad y ciudadanía, Derechos y acciones y Órganos del Estado']);
   await expect(page.locator('[data-pend]')).toBeHidden();
   await page.goto(sitio + '#progreso');
   await expect(page.locator('h1:visible')).toHaveText('Tu avance parte con la primera pregunta');
   await expect(page.locator('.materia')).toHaveCount(0);
+});
+test('Una respuesta que niega el modelo lo muestra en «Negaste»', async ({ page, sitio }) => {
+  await page.goto(sitio + '#practica/competencia/1');
+  await page.fill('textarea', 'No es la facultad del juez para conocer negocios dentro de sus atribuciones');
+  await page.click('[data-a=comparar]');
+  const c = page.locator('.coincidencia');
+  await expect(c.locator('h3')).toHaveText('Coincidencia de conceptos: 0 %');
+  await expect(c.locator('h4')).toHaveText(['Negaste', 'No aparecen']);
+  await expect(c).toContainText('El modelo afirma lo que aparece en «Negaste»');
 });
 test('La demostración de la portada responde y lleva a la cédula', async ({ page, sitio }) => {
   await page.goto(sitio);

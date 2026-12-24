@@ -27,7 +27,7 @@
   function puertas() {
     GC.poner($('puertas'), [...GC.materias.values()].map(m => {
       const c = [...GC.cedulas.values()].filter(c => c.m === m.id), n = c.reduce((a, c) => a + c.preguntas.length, 0);
-      return h`<a class="puerta" data-m="${m.id}" href="#biblioteca?m=${m.id}"><b>${m.name}</b><span>${uno(c.length, 'cédula', 'cédulas')} y ${uno(n, 'pregunta', 'preguntas')}</span><small>${GC.lista.format([...GC.areas.values()].filter(a => a.m === m.id).map(a => GC.minuscula(a.name)))}</small></a>`;
+      return h`<a class="puerta" data-m="${m.id}" href="#biblioteca?m=${m.id}"><b>${m.name}</b><span>${uno(c.length, 'cédula', 'cédulas')} y ${uno(n, 'pregunta', 'preguntas')}</span><small>${GC.lista.format([...GC.areas.values()].filter(a => a.m === m.id).map(a => a.name))}</small></a>`;
     }));
   }
 

@@ -9,7 +9,7 @@ for (const [n, ok] of axe) { const m = n.slice(5).split(':')[0]; (modos[m] ||= [
 const lista = l => l.map(([n, ok]) => `| ${n} | ${nota(ok)} |`).join('\n');
 fs.writeFileSync(path.join(__dirname, '../docs/PRUEBAS.md'), `# Resultados de las pruebas
 
-Generado con \`pruebas/informe.cjs\` el ${new Date().toLocaleDateString('es-CL', { dateStyle: 'long' })}. Playwright con Chromium en Windows. **${t.ok} pasan, ${t.mal} fallan y ${t.omitidas} se omitieron.**
+Generado con \`pruebas/informe.cjs\` el ${new Date().toLocaleDateString('es-CL', { dateStyle: 'long' })}. Playwright con Chromium en ${{ win32: 'Windows', darwin: 'macOS' }[process.platform] || 'Linux'}. **${t.ok} pasan, ${t.mal} fallan y ${t.omitidas} se omitieron.**
 
 Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que ejercitan una vista fallan también si hay errores de consola o archivos que no existen.
 

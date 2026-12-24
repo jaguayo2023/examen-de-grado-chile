@@ -35,7 +35,8 @@
     return h`<section class="coincidencia" aria-labelledby="co-${o.id}"><h3 id="co-${o.id}" tabindex="-1">Coincidencia de conceptos: ${e.score} %</h3>
 ${GC.barra([['listo', e.score / 100]], e.score + ' por ciento')}
 <p class="menor">Compara tus palabras con los conceptos y artículos del modelo. No evalúa tu razonamiento jurídico: eso lo decides tú al comparar.</p>
-<div class="conceptos-dos">${l('Nombraste', [...e.hit, ...e.arts.hit.map(n => 'art. ' + n)], 'listo')}${l('No aparecen', [...e.miss, ...e.arts.miss.map(n => 'art. ' + n)], 'no')}</div>
+<div class="conceptos-dos">${l('Nombraste', [...e.hit, ...e.arts.hit.map(n => 'art. ' + n)], 'listo')}${l('Negaste', e.niega, 'no')}${l('No aparecen', [...e.miss.filter(x => !e.niega.includes(x)), ...e.arts.miss.map(n => 'art. ' + n)], 'no')}</div>
+${e.niega.length ? h`<p>El modelo afirma lo que aparece en «Negaste». Si no era tu intención, revisa cómo lo dijiste.</p>` : ''}
 ${e.tips.some(t => t.startsWith('Tu respuesta es muy breve')) ? h`<p>Tu respuesta es muy breve para lo que se pregunta. Desarrolla la definición, los requisitos o los efectos.</p>` : ''}
 ${revision(o, u)}</section>`;
   }
