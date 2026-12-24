@@ -1,5 +1,12 @@
 # Cambios
 
+## 2.0.3 · 24 de diciembre de 2026
+
+- Negar un concepto del modelo ya no suma puntaje. Aparece en «Negaste», para revisar si era la intención.
+- «Facultad» ya no cuenta como «poder-deber»: el art. 76 de la Constitución habla de facultad, y el poder-deber es doctrina.
+- Los temas de cada materia parten con mayúscula en la portada.
+- Las respuestas modelo puntúan igual que antes. El cálculo sigue sin evaluar el razonamiento: hay negaciones que no reconoce.
+
 ## 2.0.2 · 24 de diciembre de 2026
 
 - Página de privacidad y condiciones, enlazada desde el pie y Preferencias.

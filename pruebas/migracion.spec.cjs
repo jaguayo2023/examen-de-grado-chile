@@ -5,19 +5,37 @@ test('El banco y la pauta de repaso son idénticos a la 8.2.2', () => {
   base.test.skip(!hay(V8), 'Requiere el historial de git');
   for (const f of ['js/datos.js', 'js/repaso.js']) { const n = d => fs.readFileSync(path.join(d, f), 'utf8').replace(/\r\n/g, '\n'); expect(n(RAIZ)).toBe(n(V8)); }
 });
-test('La coincidencia de conceptos da los mismos resultados que la 8.2.2', async ({ page, sitio }) => {
-  base.test.skip(!hay(V8), 'Requiere el historial de git');
-  await page.goto(sitio);
-  const v8 = await servir(V8), p2 = await page.context().newPage();
-  await p2.goto('http://127.0.0.1:' + v8.puerto + '/#practica');
-  const casos = ['jurisdiccion-0', 'jurisdiccion-2', 'demanda-0', 'prueba-0'];
-  const dicho = 'función pública de los tribunales para conocer, resolver conflictos y hacer ejecutar lo juzgado, artículo 76';
-  for (const id of casos) {
-    const mio = await page.evaluate(([id, t]) => GradoCercania.evaluar(GC.porId.get(id), t).score, [id, dicho]);
-    const suyo = await p2.evaluate(([id, t]) => { const b = document.createElement('button'); b.dataset.try = id; document.body.append(b); b.click(); return new Promise(ok => setTimeout(() => { const a = document.getElementById('t-' + id); a.value = t; a.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('[data-eval="' + id + '"]').click(); ok(JSON.parse(localStorage.getItem('grado-chile-v1')).s[id]); }, 400)); }, [id, dicho]);
-    expect(mio, id).toBe(suyo);
-  }
-  v8.cerrar();
+// El cálculo de la 2.0.0 es el mismo de la 8.2.2. Desde la 2.0.3 cambia a propósito: negaciones y «facultad».
+const calculo = raiz => { const w = {}; for (const f of ['js/datos.js', 'js/cercania.js']) new Function('window', fs.readFileSync(path.join(raiz, f), 'utf8'))(w); return { w, puntaje: (id, t) => { const k = id.lastIndexOf('-'), c = w.CEDULAS.find(c => c.id === id.slice(0, k)), i = +id.slice(k + 1); return w.GradoCercania.evaluar({ id, c, i, q: c.qs[i] }, t); } }; };
+test('Las 206 respuestas modelo puntúan igual que en la 8.2.2 y ninguna aparece como negada', () => {
+  base.test.skip(!hay(V200), 'Requiere el historial de git');
+  const antes = calculo(V200), ahora = calculo(RAIZ); let n = 0;
+  for (const c of ahora.w.CEDULAS) c.qs.forEach((q, i) => { n++; for (const t of [q.a, q.r]) { const id = c.id + '-' + i, e = ahora.puntaje(id, t); expect(e.score, id).toBe(antes.puntaje(id, t).score); expect(e.niega, id).toEqual([]); } });
+  expect(n).toBe(206);
+});
+test('Negar los conceptos del modelo no suma puntaje, y una negación correcta no lo quita', () => {
+  const { puntaje } = calculo(RAIZ);
+  for (const [id, t] of [
+    ['jurisdiccion-0', 'No es la facultad de los tribunales de resolver conflictos ni tiene cosa juzgada ni ejecución, artículo 76'],
+    ['competencia-0', 'No es la facultad del juez para conocer negocios dentro de sus atribuciones, art. 108'],
+    ['absoluta-5', 'La incompetencia absoluta no es de orden público ni se declara de oficio']
+  ]) { const e = puntaje(id, t); expect(e.score, t).toBeLessThan(15); expect(e.niega.length, t).toBeGreaterThan(1); }
+  for (const [id, t] of [
+    ['jurisdiccion-0', 'No es una simple facultad, sino un poder deber de los tribunales de resolver conflictos con cosa juzgada y hacerlos ejecutar mediante un proceso, art. 76'],
+    ['jurisdiccion-0', 'No está definida en la ley. Es la función pública que ejercen los tribunales para resolver conflictos mediante un proceso, con cosa juzgada y ejecución. Art. 76 y 1'],
+    ['absoluta-5', 'La incompetencia absoluta es de orden público, no se sanea y se declara de oficio; la relativa admite prórroga tácita'],
+    ['recursos-1', 'Se pide al mismo tribunal que modifique o deje sin efecto autos y decretos, en un plazo no superior a cinco días'],
+    ['oblclas-2', 'Son las que no confieren derecho para exigir su cumplimiento, pero cumplidas autorizan a retener lo pagado. Como las de los relativamente incapaces, prescritas, sin solemnidades o no reconocidas por falta de prueba']
+  ]) { const e = puntaje(id, t); expect(e.score, t).toBeGreaterThan(80); expect(e.niega, t).toEqual([]); }
+  // Lo que la pauta pide negado no cuenta si se afirma.
+  expect(puntaje('absoluta-5', 'Es de orden público y se sanea').miss).toContain('no se sanea');
+});
+test('«Facultad» no cuenta como «poder-deber», pero sí donde el modelo dice facultad', () => {
+  const { puntaje } = calculo(RAIZ);
+  expect(puntaje('jurisdiccion-0', 'Es la facultad de los tribunales').miss).toContain('poder deber');
+  for (const t of ['poder-deber', 'poder deber', 'función pública', 'potestad']) expect(puntaje('jurisdiccion-0', 'Es el ' + t + ' de los tribunales').hit, t).toContain('poder deber');
+  expect(puntaje('competencia-0', 'La facultad de cada juez').hit).toContain('facultad');
+  expect(puntaje('capacidad-1', 'Actuar a nombre de otro con poder para ello').hit).toContain('facultada');
 });
 test('20. Migrar conserva las claves antiguas, es idempotente y se puede revertir', async ({ page, sitio }) => {
   const d = datosV8();

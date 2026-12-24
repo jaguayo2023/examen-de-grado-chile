@@ -239,7 +239,9 @@ test('El banco conserva las 30 cédulas y 206 preguntas con sus identificadores'
   expect(await page.evaluate(() => Object.fromEntries(CEDULAS.map(c => [c.id, c.qs.length])))).toEqual(b.cedulas);
   expect([Object.keys(b.cedulas).length, Object.values(b.cedulas).reduce((x, y) => x + y)]).toEqual([30, 206]);
   expect(await page.evaluate(() => GC.preguntas.map(o => o.id))).toEqual(Object.entries(b.cedulas).flatMap(([c, n]) => [...Array(n)].map((_, i) => c + '-' + i)));
-  expect(await page.evaluate(([l, t]) => Object.fromEntries(l.map(id => [id, GradoCercania.evaluar(GC.porId.get(id), t).score])), [Object.keys(b.coincidencia), b.dicho])).toEqual(b.coincidencia);
+  // La respuesta habla de la jurisdicción: ahí no pierde puntaje frente a la 8.2.2, y en otras preguntas no gana.
+  const hoy = await page.evaluate(([l, t]) => Object.fromEntries(l.map(id => [id, GradoCercania.evaluar(GC.porId.get(id), t).score])), [Object.keys(b.coincidencia), b.dicho]);
+  for (const id in b.coincidencia) { const e = expect(hoy[id], id); id.startsWith('jurisdiccion') ? e.toBeGreaterThanOrEqual(b.coincidencia[id]) : e.toBeLessThanOrEqual(b.coincidencia[id]); }
 });
 
 // ---------- Guardado desactivado y datos ilegibles ----------

@@ -1,6 +1,6 @@
 # Resultados de las pruebas
 
-Generado con `pruebas/informe.cjs` el 24 de diciembre de 2026. Playwright con Chromium en Windows. **278 pasan, 0 fallan y 0 se omitieron.**
+Generado con `pruebas/informe.cjs` el 24 de diciembre de 2026. Playwright con Chromium en Linux. **281 pasan, 0 fallan y 0 se omitieron.**
 
 Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que ejercitan una vista fallan también si hay errores de consola o archivos que no existen.
 
@@ -9,6 +9,7 @@ Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que
 | Prueba | Resultado |
 | --- | --- |
 | 1. Primera visita: portada sin datos ficticios | Pasa |
+| Una respuesta que niega el modelo lo muestra en «Negaste» | Pasa |
 | La demostración de la portada responde y lleva a la cédula | Pasa |
 | 2. Visita recurrente: escritorio con lo último, lo pendiente y lo flojo | Pasa |
 | 3, 4, 6 y 7. Cédula: escribir, comparar, ver el modelo, autoevaluar y avanzar | Pasa |
@@ -110,7 +111,9 @@ En «Error en cada escritura» y «Desde cada escritura», la prueba repite la i
 | Prueba | Resultado |
 | --- | --- |
 | El banco y la pauta de repaso son idénticos a la 8.2.2 | Pasa |
-| La coincidencia de conceptos da los mismos resultados que la 8.2.2 | Pasa |
+| Las 206 respuestas modelo puntúan igual que en la 8.2.2 y ninguna aparece como negada | Pasa |
+| Negar los conceptos del modelo no suma puntaje, y una negación correcta no lo quita | Pasa |
+| «Facultad» no cuenta como «poder-deber», pero sí donde el modelo dice facultad | Pasa |
 | 20. Migrar conserva las claves antiguas, es idempotente y se puede revertir | Pasa |
 | Datos dañados no rompen la página ni se propagan | Pasa |
 | 21. De la 8.2.2 a la 2.0 y de vuelta: progreso intacto, sin conexión y sin mezclar versiones | Pasa |
