@@ -4,7 +4,7 @@ Sitio gratuito para preparar el examen de grado de Derecho en Chile. Trae cédul
 
 **Sitio:** https://grado-chile.vercel.app
 
-Hecho por José Aguayo, de estudiante a estudiante.
+Hecho por Jose, de estudiante a estudiante.
 
 ## Qué hace
 
@@ -87,7 +87,7 @@ Fuera de Claude estas funciones se ocultan solas. Para dictar puedes usar el mic
 
 ## Licencia
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Puedes compartirlo y adaptarlo si das crédito a José Aguayo, pero no puedes usarlo con fines comerciales. El detalle está en el archivo `LICENSE`.
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Puedes compartirlo y adaptarlo si das crédito a Jose, pero no puedes usarlo con fines comerciales. El detalle está en el archivo `LICENSE`.
 
 ## Fuentes y aviso
 
