@@ -3,7 +3,7 @@
    Todos los módulos cuelgan de window.GC y son scripts clásicos: el sitio también abre con doble clic. */
 (() => {
   'use strict';
-  const GC = window.GC = { version: '2.0.1', vistas: {} };
+  const GC = window.GC = { version: '2.0.2', vistas: {} };
   const M = window.MATERIAS, A = window.AREAS, C = window.CEDULAS;
 
   // ---------- Banco ----------

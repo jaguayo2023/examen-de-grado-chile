@@ -15,6 +15,8 @@
   const NUEVAS = ['favoritas', 'historial', 'mixta', 'plan', 'simulacro'];
   const kEsquema = 'grado-chile-esquema', kSin = 'grado-chile-sin-guardar', kMigra = 'grado-chile-copia-v1', kPrevia = 'grado-chile-copia-previa', kDiario = 'grado-chile-transaccion', kIlegible = 'grado-chile-ilegible';
   const TOPE = 3000;
+  // Ninguna ronda ni plan legítimo se acerca a esto: evita que un archivo armado a propósito congele la página.
+  const LARGO = 1000, PESO = 8e6;
   const NOMBRE = { progreso: 'Preguntas marcadas', fichas: 'Flashcards', dias: 'Días de estudio', favoritas: 'Favoritas', historial: 'Historial', plan: 'Plan de estudio', simulacro: 'Simulacro', mixta: 'Ronda mixta', ronda: 'Ronda de flashcards', sesion: 'Última cédula', bloques: 'Tiempo de hoy', gustoBloque: 'Ajustes del temporizador' };
 
   // ---------- Validación ----------
@@ -46,20 +48,20 @@
     },
     fichas: v => filtra(v, (k, r) => pregunta(k) && r && esDia(r.due) && esDia(r.last) && entero(r.step, -1, 6) && entero(r.rating, 0, 3)),
     dias: v => Object.fromEntries(Object.entries(obj(v)).filter(([d, ids]) => esDia(d) && Array.isArray(ids)).map(([d, ids]) => [d, [...new Set(ids.filter(actividad))]]).filter(([, ids]) => ids.length)),
-    ronda: v => v && esDia(v.day) && ['queue', 'seen', 'marks'].every(k => Array.isArray(v[k])) ? v : null,
+    ronda: v => v && esDia(v.day) && ['queue', 'seen', 'marks'].every(k => Array.isArray(v[k]) && v[k].length <= LARGO) ? v : null,
     sesion: v => { const c = GC.cedulas.get(v?.c); return c && entero(v.i, 0, c.preguntas.length - 1) ? { c: v.c, i: v.i } : null; },
     bloques: v => v && esDia(v.dia) && Number.isFinite(v.n) && Number.isFinite(v.min) ? { dia: v.dia, n: v.n, min: v.min } : null,
     gustoBloque: v => v && ['responder', 'leer', 'flash', 'seguir'].includes(v.modo) && [15, 25, 50].includes(v.min) ? { modo: v.modo, min: v.min, sonido: v.sonido !== false } : null,
     favoritas: v => ({ q: [...new Set((Array.isArray(v?.q) ? v.q : []).filter(pregunta))], c: [...new Set((Array.isArray(v?.c) ? v.c : []).filter(c => GC.cedulas.has(c)))] }),
     historial: v => (Array.isArray(v) ? v : []).filter(e => Array.isArray(e) && fecha(e[0]) && pregunta(e[1]) && ['c', 'r', 'f', 's'].includes(e[2]) && entero(e[3], 0, 3))
       .map(e => Number.isFinite(e[4]) ? e.slice(0, 5) : e.slice(0, 4)).sort((a, b) => a[0] - b[0]).slice(-TOPE),
-    mixta: v => v && Array.isArray(v.ids) && v.ids.length && v.ids.every(pregunta) && entero(v.i, 0, v.ids.length - 1) ? { ids: v.ids, i: v.i, hechas: filtra(v.hechas, (k, x) => pregunta(k) && entero(x, 0, 2)), nombre: typeof v.nombre === 'string' ? v.nombre.slice(0, 80) : '' } : null,
-    plan: v => v && esDia(v.examen) && Array.isArray(v.dias) && Array.isArray(v.items) && [15, 30, 45, 60, 90, 120, 180].includes(v.min) ? {
+    mixta: v => v && Array.isArray(v.ids) && v.ids.length && v.ids.length <= LARGO && v.ids.every(pregunta) && entero(v.i, 0, v.ids.length - 1) ? { ids: v.ids, i: v.i, hechas: filtra(v.hechas, (k, x) => pregunta(k) && entero(x, 0, 2)), nombre: typeof v.nombre === 'string' ? v.nombre.slice(0, 80) : '' } : null,
+    plan: v => v && esDia(v.examen) && Array.isArray(v.dias) && Array.isArray(v.items) && v.items.length <= LARGO && [15, 30, 45, 60, 90, 120, 180].includes(v.min) ? {
       examen: v.examen, dias: v.dias.filter(d => entero(d, 0, 6)), min: v.min, prio: (Array.isArray(v.prio) ? v.prio : []).filter(m => GC.materias.has(m)),
       libres: (Array.isArray(v.libres) ? v.libres : []).filter(esDia), items: v.items.filter(x => x && esDia(x.f) && (['general', 'comision'].includes(x.t) || (x.t === 'ced' && GC.cedulas.has(x.c)))).map(x => x.t === 'ced' ? { f: x.f, t: 'ced', c: x.c } : { f: x.f, t: x.t }),
       fuera: (Array.isArray(v.fuera) ? v.fuera : []).filter(c => GC.cedulas.has(c)), hecho: Number(v.hecho) || 0,
       ...filtra(v, (k, x) => ['necesita', 'hay', 'habiles'].includes(k) && Number.isFinite(x) || k === 'desde' && esDia(x)) } : null,
-    simulacro: v => v && Array.isArray(v.ids) && v.ids.length && v.ids.every(pregunta) && ['curso', 'revision'].includes(v.fase) && entero(v.i, 0, v.ids.length - 1) ? {
+    simulacro: v => v && Array.isArray(v.ids) && v.ids.length && v.ids.length <= LARGO && v.ids.every(pregunta) && ['curso', 'revision'].includes(v.fase) && entero(v.i, 0, v.ids.length - 1) ? {
       ...v, min: entero(v.min, 0, 1000) ? v.min : 0, asistida: v.asistida === true, pausa: v.pausa === true, avisado: v.avisado === true, usado: Number.isFinite(v.usado) && v.usado >= 0 ? v.usado : 0,
       desde: fecha(v.desde) ? v.desde : 0, vistas: entero(v.vistas, 1, v.ids.length) ? v.vistas : v.i + 1, tiempos: filtra(v.tiempos, (k, x) => pregunta(k) && Number.isFinite(x) && x >= 0), notas: filtra(v.notas, (k, x) => pregunta(k) && entero(x, 0, 2)) } : null
   };
@@ -336,7 +338,7 @@
   function revisar(archivo) {
     const no = tipo => ({ error: FALLO[tipo], tipo });
     let v;
-    if (archivo.length > 8e6) return no('grande');
+    if (archivo.length > PESO) return no('grande');
     if (!archivo.trim()) return no('vacio');
     try { v = JSON.parse(archivo); } catch { return no(/"app"\s*:\s*"grado-chile"/.test(archivo) ? 'danado' : 'ilegible'); }
     if (v?.app !== 'grado-chile') return no('ajeno');

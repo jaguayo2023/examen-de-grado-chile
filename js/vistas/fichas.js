@@ -34,7 +34,7 @@
     const l = r.queue.map(id => GC.porId.get(id));
     if (!l.length || !l.every(Boolean) || !r.marks.every(nota) || !r.seen.every(s => Array.isArray(s) && GC.porId.has(s[0]) && nota(s[1])) || r.done !== r.marks.length || r.total !== r.done + l.length) return false;
     if ([5, 10, 20].includes(r.prefs?.size)) prefs.size = r.prefs.size;
-    if (r.prefs?.order in ORDEN) prefs.order = r.prefs.order;
+    if (Object.hasOwn(ORDEN, r.prefs?.order)) prefs.order = r.prefs.order;
     if (GC.materias.has(r.prefs?.subject)) prefs.subject = r.prefs.subject;
     R = { queue: l, total: r.total, seen: new Map(r.seen), done: r.done, marks: r.marks, ini: Number.isFinite(r.ini) ? r.ini : null, dia: r.day };
     return true;

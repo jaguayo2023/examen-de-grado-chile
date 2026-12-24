@@ -27,6 +27,12 @@ En «Error en cada escritura» y «Desde cada escritura», la prueba repite la i
 | --- | --- |
 ${lista(filas['respaldos.spec.cjs'])}
 
+## Seguridad y privacidad
+
+| Prueba | Resultado |
+| --- | --- |
+${lista(filas['seguridad.spec.cjs'])}
+
 ## Datos, versiones y uso sin conexión
 
 | Prueba | Resultado |

@@ -1,14 +1,14 @@
 /* Grado Chile · CC BY-NC 4.0. Al publicar cualquier cambio, subir VERSION (también en js/nucleo.js).
    Cada versión se guarda completa y se sirve completa: nunca se mezclan archivos de dos versiones.
    El progreso está en localStorage y este archivo no lo toca. */
-const VERSION = '2.0.1';
+const VERSION = '2.0.2';
 const scope = self.registration.scope;
 const prefix = 'grado-chile:' + scope + ':';
 const cacheName = prefix + 'v' + VERSION;
 const assets = [
   'index.html', 'css/sistema.css', 'css/componentes.css', 'css/vistas.css',
   'js/datos.js', 'js/repaso.js', 'js/cercania.js', 'js/nucleo.js', 'js/almacen.js', 'js/estudio.js', 'js/preferencias.js', 'js/servicios.js',
-  'js/vistas/inicio.js', 'js/vistas/biblioteca.js', 'js/vistas/practica.js', 'js/vistas/fichas.js', 'js/vistas/comision.js', 'js/vistas/progreso.js', 'js/vistas/plan.js', 'js/vistas/temporizador.js', 'js/inicio-app.js',
+  'js/vistas/inicio.js', 'js/vistas/biblioteca.js', 'js/vistas/practica.js', 'js/vistas/fichas.js', 'js/vistas/comision.js', 'js/vistas/progreso.js', 'js/vistas/plan.js', 'js/vistas/temporizador.js', 'js/vistas/privacidad.js', 'js/inicio-app.js',
   'fonts/old-standard.woff2', 'fonts/libre-franklin.woff2', 'img/justicia-720.avif',
   'manifest.webmanifest', 'favicon.svg', 'favicon.ico', 'gc/app/icono-gc-180.png', 'gc/app/icono-gc-192.png', 'gc/app/icono-gc-512.png',
   'gc/estados/inicio-estudio.webp', 'gc/estados/inicio-estudio-oscuro.webp', 'gc/estados/ronda-terminada.webp', 'gc/estados/ronda-terminada-oscuro.webp'

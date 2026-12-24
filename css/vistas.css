@@ -390,3 +390,8 @@ body:not(.enfocada) .enfoque-reloj { display: none }
 .arbol a > :last-child:not(:first-child) { flex: none; font-variant-numeric: tabular-nums }
 .ronda-avance .boton:disabled { visibility: hidden }
 @media (max-width: 480px) { [data-form=comision] .segmento { display: grid; grid-template-columns: repeat(6, 1fr) } [data-form=comision] .segmento label { grid-column: span 2 } [data-form=comision] .segmento label:nth-child(n+4) { grid-column: span 3 } }
+
+/* Privacidad y condiciones */
+.legal ul { list-style: disc; padding-left: 1.2em }
+.legal li + li { margin-top: 10px }
+.legal .entrada + .menor { margin-block: 12px 24px }

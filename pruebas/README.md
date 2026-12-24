@@ -11,6 +11,7 @@ npx playwright test
 
 - `funciones.spec.cjs`: recorridos de estudio, teclado, foco y respaldos.
 - `respaldos.spec.cjs`: copias, importación todo o nada, archivos dañados y datos reales de versiones anteriores.
+- `seguridad.spec.cjs`: política de seguridad, respaldos manipulados y promesas de privacidad.
 - `migracion.spec.cjs`: compatibilidad con la 8.2.2, sin conexión y actualización.
 - `accesibilidad.spec.cjs`: Axe en 33 estados y 5 modos, anchos de 320 a 1920 px, texto grande y tamaño de los controles.
 

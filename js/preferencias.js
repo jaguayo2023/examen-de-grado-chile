@@ -88,6 +88,7 @@ ${tilde('atajos', 'Atajos de teclado', 'En flashcards: espacio gira, 1 a 4 valor
 </section>
 <section id="s-progreso" class="bloque"><h2>Tu progreso</h2>
 <label class="ajuste casilla"><input type="checkbox" id="guardado" ${on ? GC.crudo('checked') : ''}><span><b>Guardar mi progreso en este navegador</b><span class="menor">Incluye tus marcas, fechas de repaso, favoritas, plan y días de estudio. Queda solo aquí y no se envía a nadie. Si lo apagas, se borra lo guardado.</span></span></label>
+<p class="menor"><a href="#privacidad">Privacidad y condiciones</a></p>
 <div class="fila"><button type="button" class="boton suave" data-a="borrar-progreso">Borrar mi progreso</button></div></section>
 <section id="s-respaldo" class="bloque"><h2>Respaldo</h2>
 <p>Descarga tu progreso como archivo para llevarlo a otro dispositivo o por si limpias el navegador. No necesitas una cuenta.</p>
@@ -132,9 +133,10 @@ ${copias.length ? h`<h3>Copias en este navegador</h3><ul class="copias">${copias
       GC.avisar(volver.hecho ? 'Guardado apagado. Se borró lo guardado en este navegador.' : 'Guardado apagado, pero este navegador no dejó borrar todo. Puedes hacerlo desde su configuración, en los datos del sitio.', [['Deshacer', () => recuperar(volver)]], 'borrado');
     }
     if (t.id === 'importar' && t.files[0]) {
-      const texto = await t.files[0].text().catch(() => '');
+      // Un archivo enorme se rechaza sin leerlo, para no agotar la memoria.
+      const f = t.files[0], texto = f.size > 2e7 ? null : await f.text().catch(() => '');
       t.value = '';
-      previa(texto);
+      if (texto === null) $('error-importar').textContent = 'El archivo es demasiado grande para ser un respaldo de Grado Chile.'; else previa(texto);
     }
   });
   accion('borrar-progreso', async () => {

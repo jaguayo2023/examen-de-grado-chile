@@ -22,6 +22,9 @@ const importarCon = (page, texto, modo, n, falla) => page.evaluate(([t, modo, n,
   return { ...res, ops, memoria: JSON.stringify(GC.E) === antes };
 }, [texto, modo, n, falla, sabotear.toString()]);
 
+// importarCon usa eval dentro de la página, que la política de seguridad bloquea. Solo este archivo la omite.
+test.use({ bypassCSP: true });
+
 // ---------- Copia previa: cualquier dato cuenta ----------
 test('Respaldo exclusivamente con una cédula favorita: la copia se crea y se restaura', async ({ page, sitio }) => {
   await poner(page, BASE);

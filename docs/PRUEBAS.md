@@ -1,6 +1,6 @@
 # Resultados de las pruebas
 
-Generado con `pruebas/informe.cjs` el 23 de diciembre de 2026. Playwright con Chromium en Windows. **266 pasan, 0 fallan y 0 se omitieron.**
+Generado con `pruebas/informe.cjs` el 24 de diciembre de 2026. Playwright con Chromium en Windows. **278 pasan, 0 fallan y 0 se omitieron.**
 
 Los números corresponden a las 25 pruebas pedidas para la versión 2.0. Las que ejercitan una vista fallan también si hay errores de consola o archivos que no existen.
 
@@ -93,6 +93,18 @@ En «Error en cada escritura» y «Desde cada escritura», la prueba repite la i
 | Activar el guardado con un error a mitad de camino no deja nada a medias | Pasa |
 | Lo que no se puede leer se aparta tal cual, no se borra | Pasa |
 
+## Seguridad y privacidad
+
+| Prueba | Resultado |
+| --- | --- |
+| La política de seguridad autoriza exactamente el script de index.html | Pasa |
+| El navegador bloquea código inyectado, eval y envíos a otros sitios | Pasa |
+| Otro sitio no puede meter la página en un marco | Pasa |
+| Un respaldo con código no ejecuta nada ni rompe las vistas | Pasa |
+| Una ronda manipulada no deja la página pegada | Pasa |
+| Un archivo gigante se rechaza sin leerlo | Pasa |
+| Privacidad: se llega desde el pie y el sitio cumple lo que dice | Pasa |
+
 ## Datos, versiones y uso sin conexión
 
 | Prueba | Resultado |
@@ -111,11 +123,11 @@ En «Error en cada escritura» y «Desde cada escritura», la prueba repite la i
 
 | Prueba | Resultado |
 | --- | --- |
-| Axe, claro: 33 estados | Pasa |
-| Axe, oscuro: 33 estados | Pasa |
-| Axe, celular claro: 33 estados | Pasa |
-| Axe, celular oscuro: 33 estados | Pasa |
-| Axe, alto contraste: 33 estados | Pasa |
+| Axe, claro: 34 estados | Pasa |
+| Axe, oscuro: 34 estados | Pasa |
+| Axe, celular claro: 34 estados | Pasa |
+| Axe, celular oscuro: 34 estados | Pasa |
+| Axe, alto contraste: 34 estados | Pasa |
 | axe: primera visita y progreso sin datos | Pasa |
 | Sin desborde horizontal a 320 × 640 | Pasa |
 | Sin desborde horizontal a 360 × 740 | Pasa |

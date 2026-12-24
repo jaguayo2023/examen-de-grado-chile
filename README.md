@@ -58,6 +58,7 @@ docs/ y pruebas/      documentación y pruebas; no se publican
 - [Almacenamiento y migraciones](docs/ALMACENAMIENTO.md)
 - [Servicios externos](docs/SERVICIOS.md)
 - [Publicar](docs/DESPLIEGUE.md)
+- [Seguridad](docs/SEGURIDAD.md)
 - [Accesibilidad](docs/ACCESIBILIDAD.md), [rendimiento](docs/RENDIMIENTO.md) y [resultados de las pruebas](docs/PRUEBAS.md)
 - [Auditoría y corrección 2.0.1](docs/AUDITORIA-2.0.1.md)
 

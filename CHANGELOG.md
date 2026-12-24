@@ -1,5 +1,12 @@
 # Cambios
 
+## 2.0.2 · 24 de diciembre de 2026
+
+- Página de privacidad y condiciones, enlazada desde el pie y Preferencias.
+- Política de seguridad del navegador: bloquea código ajeno, envíos a otros sitios y que muestren la página dentro de otra.
+- Los respaldos con listas desmedidas y los archivos gigantes se rechazan.
+- El detalle está en `docs/SEGURIDAD.md`.
+
 ## 2.0.1 · 23 de diciembre de 2026
 
 Corrige el guardado y los respaldos. El detalle está en `docs/AUDITORIA-2.0.1.md`.
